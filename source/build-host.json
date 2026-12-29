@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "source": "inputs/include-000/native_diagnostic.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-000",
+        "inputs/include-001",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-004",
+        "inputs/include-005"
+      ]
+    },
+    {
+      "source": "inputs/include-006/vegas_bus.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-006",
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-007/r5000_timer.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-007/war_firmware.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-007/war_ide.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-007/input_replay.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-007/voodoo_scanout.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-010/war_live_view.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-010",
+        "inputs/include-011",
+        "inputs/include-012",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-013",
+        "inputs/include-014"
+      ]
+    },
+    {
+      "source": "inputs/include-010/win32_input.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-010",
+        "inputs/include-015",
+        "inputs/include-016",
+        "inputs/include-017",
+        "inputs/include-018",
+        "inputs/include-019",
+        "inputs/include-020",
+        "inputs/include-012",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-013",
+        "inputs/include-014"
+      ]
+    },
+    {
+      "source": "inputs/include-007/host_options.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-021/win32_audio.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-012",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-013",
+        "inputs/include-014"
+      ]
+    },
+    {
+      "source": "inputs/include-007/war_nvram.c",
+      "flags": [
+        "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+        "-DWAR_NATIVE_FAST_CLOCK_OWNER=1",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": [
+        "inputs/include-007",
+        "inputs/include-002",
+        "inputs/include-003",
+        "inputs/include-008",
+        "inputs/include-009"
+      ]
+    },
+    {
+      "source": "inputs/include-007/owner_self_profile.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-flto",
+        "-std=c11"
+      ],
+      "includes": [
+        "inputs/include-007"
+      ]
+    },
+    {
+      "source": "inputs/include-027/dcs.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DWAR_DCS_ONE_CYCLE_430=1",
+        "-DWAR_DCS_ENTRY_471=1"
+      ],
+      "includes": [
+        "inputs/include-027"
+      ]
+    },
+    {
+      "source": "inputs/include-028/adsp2100.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DWAR_DCS_ONE_CYCLE_430=1"
+      ],
+      "includes": [
+        "inputs/include-028"
+      ]
+    },
+    {
+      "source": "inputs/include-007/vendor/carnevil-voodoo/vegas_voodoo.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fwrapv",
+        "-frounding-math",
+        "-ffp-contract=off"
+      ],
+      "includes": [
+        "inputs/include-009",
+        "inputs/include-007"
+      ]
+    },
+    {
+      "source": "inputs/include-007/voodoo_packet3.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fwrapv",
+        "-frounding-math",
+        "-ffp-contract=off"
+      ],
+      "includes": [
+        "inputs/include-009",
+        "inputs/include-007"
+      ]
+    },
+    {
+      "source": "inputs/include-007/gpu_presenter.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "includes": []
+    },
+    {
+      "source": "inputs/include-009/texture_history.c",
+      "flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c11",
+        "-flto"
+      ],
+      "includes": []
+    }
+  ],
+  "generated_flags": [
+    "-std=c11",
+    "-O3",
+    "-DNDEBUG",
+    "-flto",
+    "-fwrapv",
+    "-frounding-math",
+    "-ffp-contract=off",
+    "-DWAR_INLINE_FAST_STEP_CLOCK=1",
+    "-DWAR_INLINE_STEP_DISPATCH=1",
+    "-DWAR_NATIVE_FAST_CLOCK_OWNER=1"
+  ],
+  "link_flags": [
+    "-O3",
+    "-DNDEBUG",
+    "-flto=2",
+    "-luser32",
+    "-lgdi32",
+    "-lwinmm",
+    "-ld3d12",
+    "-ld3d11",
+    "-ldxgi",
+    "-ld3dcompiler",
+    "-ldxguid",
+    "-lcomctl32"
+  ],
+  "generated_includes": [
+    "inputs/include-000",
+    "inputs/include-007"
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "initializer": "0x80082DD4",
+  "table_base": "0x801251C8",
+  "entries": [
+    {
+      "store_pc": "0x80082e54",
+      "state_offset": "0x1b4",
+      "target": "0x80085544"
+    },
+    {
+      "store_pc": "0x80082e60",
+      "state_offset": "0x1b8",
+      "target": "0x80085554"
+    },
+    {
+      "store_pc": "0x80082e6c",
+      "state_offset": "0x1bc",
+      "target": "0x80085570"
+    },
+    {
+      "store_pc": "0x80082e78",
+      "state_offset": "0x1c0",
+      "target": "0x8008558c"
+    },
+    {
+      "store_pc": "0x80082e84",
+      "state_offset": "0x1c4",
+      "target": "0x800855a8"
+    },
+    {
+      "store_pc": "0x80082e90",
+      "state_offset": "0x1c8",
+      "target": "0x80085de0"
+    },
+    {
+      "store_pc": "0x80082e9c",
+      "state_offset": "0x1cc",
+      "target": "0x80085eec"
+    },
+    {
+      "store_pc": "0x80082ea8",
+      "state_offset": "0x1d0",
+      "target": "0x80085fd0"
+    },
+    {
+      "store_pc": "0x80082eb4",
+      "state_offset": "0x1d4",
+      "target": "0x800860c4"
+    },
+    {
+      "store_pc": "0x80082ec0",
+      "state_offset": "0x1d8",
+      "target": "0x800862d8"
+    },
+    {
+      "store_pc": "0x80082ecc",
+      "state_offset": "0x1dc",
+      "target": "0x80086268"
+    },
+    {
+      "store_pc": "0x80082ed8",
+      "state_offset": "0x1e0",
+      "target": "0x800861e8"
+    },
+    {
+      "store_pc": "0x80082ee4",
+      "state_offset": "0x1e4",
+      "target": "0x80086190"
+    },
+    {
+      "store_pc": "0x80082ef0",
+      "state_offset": "0x1ec",
+      "target": "0x800863d0"
+    },
+    {
+      "store_pc": "0x80082efc",
+      "state_offset": "0x1f0",
+      "target": "0x800863cc"
+    },
+    {
+      "store_pc": "0x80082f08",
+      "state_offset": "0x1f4",
+      "target": "0x800863f0"
+    },
+    {
+      "store_pc": "0x80082f14",
+      "state_offset": "0x1f8",
+      "target": "0x800863f0"
+    },
+    {
+      "store_pc": "0x80082f20",
+      "state_offset": "0x1fc",
+      "target": "0x80086458"
+    },
+    {
+      "store_pc": "0x80082f2c",
+      "state_offset": "0x200",
+      "target": "0x80086450"
+    },
+    {
+      "store_pc": "0x80082f38",
+      "state_offset": "0x204",
+      "target": "0x80086564"
+    },
+    {
+      "store_pc": "0x80082f44",
+      "state_offset": "0x208",
+      "target": "0x80086794"
+    },
+    {
+      "store_pc": "0x80082f50",
+      "state_offset": "0x20c",
+      "target": "0x8008698c"
+    },
+    {
+      "store_pc": "0x80082f5c",
+      "state_offset": "0x210",
+      "target": "0x80086a48"
+    },
+    {
+      "store_pc": "0x80082f68",
+      "state_offset": "0x214",
+      "target": "0x80086adc"
+    },
+    {
+      "store_pc": "0x80082f74",
+      "state_offset": "0x218",
+      "target": "0x80086b80"
+    },
+    {
+      "store_pc": "0x80082f80",
+      "state_offset": "0x21c",
+      "target": "0x80086ce4"
+    },
+    {
+      "store_pc": "0x80082f8c",
+      "state_offset": "0x220",
+      "target": "0x80086c94"
+    },
+    {
+      "store_pc": "0x80082f9c",
+      "state_offset": "0x224",
+      "target": "0x80086c34"
+    },
+    {
+      "store_pc": "0x80082fb0",
+      "state_offset": "0x228",
+      "target": "0x80086bfc"
+    },
+    {
+      "store_pc": "0x80083004",
+      "state_offset": "0x230",
+      "target": "0x80086d74"
+    },
+    {
+      "store_pc": "0x80083010",
+      "state_offset": "0x234",
+      "target": "0x80086d74"
+    },
+    {
+      "store_pc": "0x8008301c",
+      "state_offset": "0x238",
+      "target": "0x80086d74"
+    },
+    {
+      "store_pc": "0x80083028",
+      "state_offset": "0x23c",
+      "target": "0x80086d74"
+    },
+    {
+      "store_pc": "0x80083034",
+      "state_offset": "0x240",
+      "target": "0x80086de4"
+    },
+    {
+      "store_pc": "0x80083040",
+      "state_offset": "0x244",
+      "target": "0x80086ddc"
+    },
+    {
+      "store_pc": "0x8008304c",
+      "state_offset": "0x248",
+      "target": "0x80086ef0"
+    },
+    {
+      "store_pc": "0x80083058",
+      "state_offset": "0x24c",
+      "target": "0x8008846c"
+    },
+    {
+      "store_pc": "0x80083064",
+      "state_offset": "0x250",
+      "target": "0x80088560"
+    },
+    {
+      "store_pc": "0x80083070",
+      "state_offset": "0x254",
+      "target": "0x8008862c"
+    },
+    {
+      "store_pc": "0x8008307c",
+      "state_offset": "0x258",
+      "target": "0x80088720"
+    },
+    {
+      "store_pc": "0x80083088",
+      "state_offset": "0x25c",
+      "target": "0x8008891c"
+    },
+    {
+      "store_pc": "0x80083094",
+      "state_offset": "0x260",
+      "target": "0x800888c4"
+    },
+    {
+      "store_pc": "0x800830a0",
+      "state_offset": "0x264",
+      "target": "0x80088844"
+    },
+    {
+      "store_pc": "0x800830ac",
+      "state_offset": "0x268",
+      "target": "0x800887ec"
+    },
+    {
+      "store_pc": "0x800830b8",
+      "state_offset": "0x270",
+      "target": "0x800889fc"
+    },
+    {
+      "store_pc": "0x800830c4",
+      "state_offset": "0x274",
+      "target": "0x800889f8"
+    },
+    {
+      "store_pc": "0x800830d0",
+      "state_offset": "0x278",
+      "target": "0x80088a1c"
+    },
+    {
+      "store_pc": "0x800830dc",
+      "state_offset": "0x27c",
+      "target": "0x80088a1c"
+    },
+    {
+      "store_pc": "0x800830e8",
+      "state_offset": "0x280",
+      "target": "0x80088a50"
+    },
+    {
+      "store_pc": "0x800830f4",
+      "state_offset": "0x284",
+      "target": "0x80088a48"
+    },
+    {
+      "store_pc": "0x80083100",
+      "state_offset": "0x288",
+      "target": "0x80088b5c"
+    },
+    {
+      "store_pc": "0x8008310c",
+      "state_offset": "0x28c",
+      "target": "0x80088d8c"
+    },
+    {
+      "store_pc": "0x80083118",
+      "state_offset": "0x290",
+      "target": "0x80088f84"
+    },
+    {
+      "store_pc": "0x80083124",
+      "state_offset": "0x294",
+      "target": "0x80089028"
+    },
+    {
+      "store_pc": "0x80083130",
+      "state_offset": "0x298",
+      "target": "0x800890a4"
+    },
+    {
+      "store_pc": "0x8008313c",
+      "state_offset": "0x29c",
+      "target": "0x80089148"
+    },
+    {
+      "store_pc": "0x80083148",
+      "state_offset": "0x2a0",
+      "target": "0x80089294"
+    },
+    {
+      "store_pc": "0x80083154",
+      "state_offset": "0x2a4",
+      "target": "0x8008925c"
+    },
+    {
+      "store_pc": "0x80083160",
+      "state_offset": "0x2a8",
+      "target": "0x800891fc"
+    },
+    {
+      "store_pc": "0x8008316c",
+      "state_offset": "0x2ac",
+      "target": "0x800891c4"
+    },
+    {
+      "store_pc": "0x80083180",
+      "state_offset": "0x2b4",
+      "target": "0x8008930c"
+    },
+    {
+      "store_pc": "0x8008318c",
+      "state_offset": "0x2b8",
+      "target": "0x8008930c"
+    },
+    {
+      "store_pc": "0x80083198",
+      "state_offset": "0x2bc",
+      "target": "0x8008930c"
+    },
+    {
+      "store_pc": "0x800831a4",
+      "state_offset": "0x2c0",
+      "target": "0x8008930c"
+    },
+    {
+      "store_pc": "0x800831b0",
+      "state_offset": "0x2c4",
+      "target": "0x8008935c"
+    },
+    {
+      "store_pc": "0x800831bc",
+      "state_offset": "0x2c8",
+      "target": "0x80089354"
+    },
+    {
+      "store_pc": "0x800831c8",
+      "state_offset": "0x2cc",
+      "target": "0x80089468"
+    },
+    {
+      "store_pc": "0x800831d4",
+      "state_offset": "0x2d0",
+      "target": "0x80087094"
+    },
+    {
+      "store_pc": "0x800831e0",
+      "state_offset": "0x2d4",
+      "target": "0x8008719c"
+    },
+    {
+      "store_pc": "0x800831ec",
+      "state_offset": "0x2d8",
+      "target": "0x80087298"
+    },
+    {
+      "store_pc": "0x800831f8",
+      "state_offset": "0x2dc",
+      "target": "0x80087368"
+    },
+    {
+      "store_pc": "0x80083204",
+      "state_offset": "0x2e0",
+      "target": "0x80087570"
+    },
+    {
+      "store_pc": "0x80083210",
+      "state_offset": "0x2e4",
+      "target": "0x800874e0"
+    },
+    {
+      "store_pc": "0x8008321c",
+      "state_offset": "0x2e8",
+      "target": "0x80087484"
+    },
+    {
+      "store_pc": "0x80083228",
+      "state_offset": "0x2ec",
+      "target": "0x80087430"
+    },
+    {
+      "store_pc": "0x80083234",
+      "state_offset": "0x2f4",
+      "target": "0x80087684"
+    },
+    {
+      "store_pc": "0x80083240",
+      "state_offset": "0x2f8",
+      "target": "0x80087684"
+    },
+    {
+      "store_pc": "0x8008324c",
+      "state_offset": "0x2fc",
+      "target": "0x800876a4"
+    },
+    {
+      "store_pc": "0x80083258",
+      "state_offset": "0x300",
+      "target": "0x800876a4"
+    },
+    {
+      "store_pc": "0x80083264",
+      "state_offset": "0x304",
+      "target": "0x800876d8"
+    },
+    {
+      "store_pc": "0x80083270",
+      "state_offset": "0x308",
+      "target": "0x800876d0"
+    },
+    {
+      "store_pc": "0x8008327c",
+      "state_offset": "0x30c",
+      "target": "0x80087870"
+    },
+    {
+      "store_pc": "0x80083288",
+      "state_offset": "0x310",
+      "target": "0x80087ae8"
+    },
+    {
+      "store_pc": "0x80083294",
+      "state_offset": "0x314",
+      "target": "0x80087cc4"
+    },
+    {
+      "store_pc": "0x800832a0",
+      "state_offset": "0x318",
+      "target": "0x80087d88"
+    },
+    {
+      "store_pc": "0x800832ac",
+      "state_offset": "0x31c",
+      "target": "0x80087e44"
+    },
+    {
+      "store_pc": "0x800832b8",
+      "state_offset": "0x320",
+      "target": "0x80087ec4"
+    },
+    {
+      "store_pc": "0x800832c4",
+      "state_offset": "0x324",
+      "target": "0x80088038"
+    },
+    {
+      "store_pc": "0x800832d0",
+      "state_offset": "0x328",
+      "target": "0x80087fb4"
+    },
+    {
+      "store_pc": "0x800832dc",
+      "state_offset": "0x32c",
+      "target": "0x80087f74"
+    },
+    {
+      "store_pc": "0x800832e8",
+      "state_offset": "0x330",
+      "target": "0x80087f3c"
+    },
+    {
+      "store_pc": "0x800832fc",
+      "state_offset": "0x338",
+      "target": "0x800880dc"
+    },
+    {
+      "store_pc": "0x80083308",
+      "state_offset": "0x33c",
+      "target": "0x800880dc"
+    },
+    {
+      "store_pc": "0x80083314",
+      "state_offset": "0x340",
+      "target": "0x800880dc"
+    },
+    {
+      "store_pc": "0x80083320",
+      "state_offset": "0x344",
+      "target": "0x800880dc"
+    },
+    {
+      "store_pc": "0x8008332c",
+      "state_offset": "0x348",
+      "target": "0x80088128"
+    },
+    {
+      "store_pc": "0x80083338",
+      "state_offset": "0x34c",
+      "target": "0x80088120"
+    },
+    {
+      "store_pc": "0x80083344",
+      "state_offset": "0x350",
+      "target": "0x800882c0"
+    }
+  ],
+  "computed_ra_jumps": [
+    "0x80085dd8",
+    "0x8008663c",
+    "0x80086984",
+    "0x8008708c",
+    "0x80087964",
+    "0x80087cbc",
+    "0x80088464",
+    "0x80088c34",
+    "0x80088f7c"
+  ],
+  "source_start": "0x80082e4c",
+  "source_end": "0x80083348",
+  "source_sha256": "273970c1db91436ae38cc21d177c74b7caee3188c9fc156e7aed2b8a191f1b67"
+}

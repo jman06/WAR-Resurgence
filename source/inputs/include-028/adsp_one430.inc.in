@@ -1,0 +1,130 @@
+/* Original one instruction only. No merging slices, polling-loop skips,
+ * cached words, speculative cycles or hardware callbacks. Failed gates leave
+ * every CPU byte unchanged for the original interpreter. IRQ reads are private
+ * owner-thread state; mask0 or all source bytes0 imply no IRQ action.
+ */
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+static uint64_t adsp_one430_test_hits;
+#endif
+static inline int adsp_one430_irq_absent(adsp2100 *c) {
+    /* Same pending sources, masks and edge/level choice as original check_irqs.
+     * Any enabled pending source goes to the full original interpreter. Merely
+     * latched masked or unused level bytes cannot cause an original IRQ action.
+     * All state is private to the owner thread; no state changes or callbacks.
+     */
+    const unsigned mask=c->imask&0x3fu;
+    if (!mask)return 1;
+    if ((mask&0x20u) && ((c->icntl&4u)?c->irq_latch[ADSP_IRQ2]:c->irq_state[ADSP_IRQ2]))return 0;
+    if ((mask&0x10u) && c->irq_latch[ADSP_SPORT0_TX])return 0;
+    if ((mask&0x08u) && c->irq_latch[ADSP_SPORT0_RX])return 0;
+    if ((mask&0x04u) && ((c->icntl&2u)?c->irq_latch[ADSP_IRQ1]:c->irq_state[ADSP_IRQ1]))return 0;
+    if ((mask&0x02u) && ((c->icntl&1u)?c->irq_latch[ADSP_IRQ0]:c->irq_state[ADSP_IRQ0]))return 0;
+    if ((mask&0x01u) && c->irq_latch[ADSP_TIMER])return 0;
+    return 1;
+}
+/* Unknown PCs return before reading flags, IRQ bytes or program memory.
+ * The caller runs the complete original interpreter for every rejected case.
+ * All values are private owner-thread CPU state; this helper has no callbacks.
+ */
+static inline int adsp_one444_ready(adsp2100 *c,uint32_t expected) {
+    return adsp_static327_enabled && !c->idle && adsp_one430_irq_absent(c) &&
+        program_read(c,c->pc)==expected;
+}
+#if defined(__GNUC__)
+__attribute__((noinline))
+#endif
+int adsp_execute_one430(adsp2100 *c) {
+    if (!c)return 0;
+    switch(c->pc) {
+    case UINT32_C(0x00bf):
+    case UINT32_C(0x00c9):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_00}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_00}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    case UINT32_C(0x00c1):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_01}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_01}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    case UINT32_C(0x00cb):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_02}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_02}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    case UINT32_C(0x00bd):
+    case UINT32_C(0x00c7):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_03}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_03}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    case UINT32_C(0x00bc):
+    case UINT32_C(0x00c6):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_04}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_04}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    case UINT32_C(0x00c0):
+    case UINT32_C(0x00ca):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_05}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_05}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    case UINT32_C(0x00be):
+    case UINT32_C(0x00c8):
+        if(!adsp_one444_ready(c,UINT32_C(0x{{DSP_WORD_06}})))return 0;
+        c->icount=1;c->ppc=c->pc;
+        if(c->pc!=c->loop)c->pc++;
+        else if(adsp_original_condition316(c,c->loop_condition))c->pc=pc_stack_top(c);
+        else {loop_stack_pop(c);pc_stack_pop_val(c);c->pc++;}
+        adsp_fused342_body(c,UINT32_C(0x{{DSP_WORD_06}}));
+        --c->icount;
+#ifdef WAR_ADSP_STATIC_TEST_COUNT
+        ++adsp_static327_test_hits;++adsp_one430_test_hits;
+#endif
+        return 1;
+    default:return 0;
+    }
+}

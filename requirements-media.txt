@@ -1,0 +1,5 @@
+# Tested existing preparation environment; native gameplay does not use these.
+# Required by the supported disk's FLAC-compressed hunks. No auto-install runs.
+soundfile==0.14.0
+numpy==2.5.5
+cffi==2.1.1

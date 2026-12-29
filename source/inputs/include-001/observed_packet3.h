@@ -1,0 +1,10 @@
+#ifndef WAR_OBSERVED_PACKET3_H
+#define WAR_OBSERVED_PACKET3_H
+#include <stdint.h>
+/* Original FIFO words from resume-08, writer 0x8008810c. */
+static const uint32_t observed_packet3[25] = {0x0080a90b,
+    0x43913d27,0x42ce01d1,0x00000000,0x3c9a75a1,0x409a75a1,0x3f15a1f3,
+    0x43911b23,0x42cc069e,0x00000000,0x3c9af5fc,0x408c6eec,0x3ff48c31,
+    0x4391203a,0x42cc52d9,0x43163ca7,0x3c9b44d8,0x408cb663,0x3fb4be23,
+    0x438fa898,0x42c80d77,0x00000000,0x3c9bba78,0x3f946dba,0x4092e868};
+#endif
