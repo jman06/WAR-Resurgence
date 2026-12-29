@@ -51,6 +51,20 @@ static int ordinary(const wchar_t *path) {
     return a!=INVALID_FILE_ATTRIBUTES && !(a&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT));
 }
 static int choose_python(wchar_t *path) {
+    /* Prefer the interpreter shipped beside this launcher, even in a venv.
+       Never search PATH or the current working directory for an interpreter. */
+    DWORD size=GetModuleFileNameW(NULL,path,1024);
+    if(!size || size>=1024)return 0;
+    wchar_t *tail=wcsrchr(path,L'\\');
+    if(!tail || (tail-path)+40>=1024)return 0;
+    wcscpy(tail,L"\\runtime");
+    if(GetFileAttributesW(path)!=INVALID_FILE_ATTRIBUTES) {
+        wcscat(path,L"\\python\\python.exe");
+        if(ordinary(path))return 1;
+        MessageBoxW(NULL,L"Extract the entire Windows ZIP to a local folder. The bundled Python runtime is missing or inaccessible.",
+                    L"WAR Resurgence",MB_ICONERROR);
+        return 0;
+    }
     DWORD n=GetEnvironmentVariableW(L"VIRTUAL_ENV",path,1024);
     if(n && n<980) {
         wcscat(path,L"\\Scripts\\python.exe");

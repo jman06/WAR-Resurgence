@@ -1,0 +1,13 @@
+{
+  "count": 8805,
+  "sha256": "d35c4097ce8aa56057b53b1e919447240046168e88ed4e40c8fcc5372efdd919",
+  "gcc": "f6ff9378c1edb591131304518eac6456708d28720284105930d0d687136bcdd3",
+  "python": "ded6eb40fededa6865336dd83f187d3145aaa4008230f06d57a6dfb613bbd672",
+  "packages": [
+    "numpy-2.5.5",
+    "soundfile-0.14.0",
+    "cffi-2.1.1",
+    "pycparser-3.12",
+    "typing_extensions-4.16.0"
+  ]
+}

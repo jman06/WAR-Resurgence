@@ -1,6 +1,6 @@
-# Contributor preview 820
+# Contributor preview 821
 
-The contributor kit retains the 760 host baseline and 813 scheduling policy. Preview 820 adds the final boss cleanup routine to the local generator. The independent launcher now offers local import and a controls guide. Building locally still requires the supported game revision, a Windows Python installation with Tk, the pinned preparation dependencies and MinGW UCRT64 GCC.
+The contributor kit retains the 760 host baseline, 813 scheduling policy and 820 final boss cleanup routine. The Windows ZIP includes a local Python interpreter, Tk, the media libraries and a UCRT64 compiler. A source checkout still uses developer-installed tools. Both require the supported game revision.
 
 ## Evidence and limits
 

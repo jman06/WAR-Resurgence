@@ -18,6 +18,7 @@ import prepare_local as local
 BASE = Path(os.environ.get('LOCALAPPDATA', Path.home()))
 SETTINGS = BASE/'WAR-Resurgence-launcher.json'
 DEFAULT = BASE/'WAR-Resurgence-data'
+RUNTIME = ROOT/'runtime'
 BG, PANEL, FIELD, BORDER = '#10171d', '#19252e', '#101b23', '#364753'
 INK, MUTED, ACCENT = '#f4f6f8', '#b4c4d0', '#ffd161'
 STEPS = [('prepare','Checking the files and decoding the disk'),
@@ -62,11 +63,25 @@ def remember(path):
         json.dump({'data':str(path)},f)
     os.replace(temp,dst)
 
+def bundled_compiler():
+    if not RUNTIME.exists():
+        return None
+    compiler=RUNTIME/'ucrt64/bin/gcc.exe'
+    try:
+        local.file(compiler)
+        local.file(compiler.with_name('as.exe'))
+        local.file(compiler.with_name('ld.exe'))
+        local.file(RUNTIME/'ucrt64/include/windows.h')
+    except (ValueError,OSError) as exc:
+        raise ValueError('The bundled build tools are incomplete. Extract the entire Windows ZIP again.') from exc
+    return compiler
+
 def plan(data,chd,rom,gcc):
     path=private_path(data,new=True)
     for label,value,ext in [('disk',chd,'.chd'),('ROM archive',rom,'.zip')]:
         if Path(value).suffix.lower()!=ext or not Path(value).is_absolute():
             raise ValueError(f'Select your {label} ({ext}).')
+    gcc=bundled_compiler() or gcc
     if Path(gcc).name.lower()!='gcc.exe' or not Path(gcc).is_absolute():
         raise ValueError('Select gcc.exe in the MinGW UCRT64 bin folder.')
     disk=local.file(chd,4*1024**3)
@@ -88,7 +103,9 @@ def run_steps(commands, notify):
         for name in ('numpy','cffi','soundfile'):
             try:importlib.import_module(name)
             except (ImportError,OSError) as exc:
-                raise RuntimeError(f'Python could not load {name}. Install requirements-media.txt in the selected Python environment.') from exc
+                advice=('Extract the entire Windows ZIP again.' if RUNTIME.exists() else
+                        'Install requirements-media.txt in the selected Python environment.')
+                raise RuntimeError(f'Python could not load {name}. {advice}') from exc
     for progress,(title,args) in enumerate(commands,1):
         notify(progress,title)
         command=[sys.executable,'-I','-B','-u',*map(str,args)]
@@ -134,7 +151,7 @@ class Launcher:
         head.pack(fill='x',padx=28,pady=(20,12))
         label(head,'WAR',21,ACCENT,True).pack(side='left')
         label(head,'  RESURGENCE',21,INK,True).pack(side='left')
-        label(head,'UNOFFICIAL    /    820',9,MUTED,True).pack(side='right')
+        label(head,'UNOFFICIAL    /    821',9,MUTED,True).pack(side='right')
         nav=tk.Frame(root,bg=BG)
         nav.pack(fill='x',padx=28)
         self.pages={}
@@ -168,7 +185,8 @@ class Launcher:
                   for phase in ('bootstrap','specialized'))
         self.show('play' if ready else 'import')
         self.status.config(text='Choose Play to verify this installation.' if ready else
-                           'First time here? Select the two game files and your local compiler.')
+                           'Choose your CHD and ROM ZIP to get started.' if RUNTIME.exists() else
+                           'Select the two game files and your local compiler.')
         root.update_idletasks()
         root.minsize(root.winfo_reqwidth(),root.winfo_reqheight())
         root.after(125,self.poll)
@@ -210,11 +228,16 @@ class Launcher:
         label(p,'Import CHD and ROM ZIP',16,INK,True).pack(fill='x')
         label(p,'Use your own March 23 WAR 1.5 disk and matching ROM ZIP. Keep the CHD in place after setup.',10,MUTED,
               wraplength=670).pack(fill='x',pady=(0,10))
-        for title,var,kind in [('Disk  ·  CHD',self.chd,'chd'),('ROMs  ·  ZIP',self.rom,'rom'),
-                               ('Compiler',self.gcc,'gcc'),('New folder',self.destination,'new')]:
+        fields=[('Disk  ·  CHD',self.chd,'chd'),('ROMs  ·  ZIP',self.rom,'rom')]
+        if RUNTIME.exists():
+            hint='Build tools included. Choose a new folder outside this app with at least 6 GB free.'
+        else:
+            fields.append(('Compiler',self.gcc,'gcc'))
+            hint='Source checkout. Choose gcc.exe in the MinGW UCRT64 bin folder or use the portable Windows release. Allow 6 GB for game data.'
+        fields.append(('New folder',self.destination,'new'))
+        for title,var,kind in fields:
             self.field(p,title,var,kind)
-        label(p,'Select MinGW UCRT64’s gcc.exe. Allow 6 GB for the new folder outside this project.',
-              10,MUTED,wraplength=670).pack(fill='x',pady=(8,12))
+        label(p,hint,10,MUTED,wraplength=670).pack(fill='x',pady=(8,12))
         go=button(p,'Import and Build',lambda:self.begin('import'),True)
         go.pack(anchor='w')
         self.actions.append(go)

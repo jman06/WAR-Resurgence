@@ -8,7 +8,7 @@
 
 ## What works today
 
-| Area | Status in contributor preview 820 |
+| Area | Status in contributor preview 821 |
 | --- | --- |
 | Game setup | Select a supported CHD and ROM ZIP on the main screen. The importer validates both files and creates a private installation. |
 | Single player | A campaign playtest reached mid-level 3. A separate test started directly on level 8 and reached the final boss. **A full campaign playthrough is still unverified.** |
@@ -21,9 +21,22 @@ The contributor build and the private performance build have different compilati
 
 ## Get started
 
-You'll need Windows x64, a local **Python 3.13** installation with Tk, **MinGW-w64 UCRT64** with GCC, and at least 6 GB of free space. Allow extra room for compiler work files. Setup can take many minutes. Keep the project folder together, including `tools`, `source`, `translator` and `licenses`.
+Use Windows x64 and allow at least 6 GB free for game data, plus space for the extracted launcher and temporary compiler files.
 
 Supply your own **March 23 WAR 1.5 CHD** (typically `warfa15.chd`) and matching **ROM ZIP** (typically `warfa.zip`). The archive must contain the supported `warboot.v19` and `warsnd.106` entries at its root. The verified `war42ce.bin` is also recognized. Only known revisions and encodings pass the checks. Renaming another version will not make it compatible.
+
+### Portable Windows ZIP
+
+1. From [Releases](https://github.com/jman06/WAR-Resurgence/releases), choose **WAR-Resurgence-821-Windows-x64.zip**. GitHub's automatic source archives omit the portable tools.
+2. Extract the whole ZIP to a short local path such as `C:\Games`. Double-click **WAR-PC.exe** inside the extracted folder. The launcher uses the included Python, Tk, media libraries and compiler without changing your system settings.
+3. Select **Import Game Files**, choose your CHD and ROM ZIP, then accept the new game folder or choose a new one outside the application folder. Select **Import and Build**. Setup can take several minutes.
+4. Leave the CHD in place. On subsequent runs open **WAR-PC.exe** and select **Play Game**. Press **1** for a credit and **2** to start.
+
+If the launcher asks for a compiler, check that you extracted the Windows ZIP and kept its `runtime` folder alongside the executable. See [portable components and source information](THIRD-PARTY-NOTICES.md).
+
+### Developer setup from source
+
+Install Python 3.13 with Tk and MinGW-w64 UCRT64 with GCC. Keep the project folder together.
 
 1. Open PowerShell in the project folder. Set up the Python dependencies once. This example uses an environment outside the checkout.
 

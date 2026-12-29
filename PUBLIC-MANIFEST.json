@@ -6,8 +6,8 @@
       "sha256": "d114785e774fe2803b40864640418ed4f91f00cf78cbd1dcd82341f349877180"
     },
     ".gitignore": {
-      "bytes": 619,
-      "sha256": "a6130aefd4e9423f073d02adacd807e1cb8ee07923ab94a01df2fe72153c5d11"
+      "bytes": 630,
+      "sha256": "6cac9ad7fcd19a4809c266493e4de2abb6dbad31a2f0bdbc1390c2e78aac8da5"
     },
     "build_launcher.py": {
       "bytes": 1089,
@@ -18,8 +18,8 @@
       "sha256": "a8e24e7322dded368572bd0b64784a47145620d01423fcce6f35e6fdbcc81421"
     },
     "DEVELOPMENT-STATUS.md": {
-      "bytes": 5897,
-      "sha256": "f9c66fe5232bac170f53fbaa3ec66e95aa83a23b76adeda484579a3295be19fa"
+      "bytes": 5826,
+      "sha256": "d7c0c36e0090242f1daf7a9b45af411e65adb8ab4b681bbcef7dffeede5c4e83"
     },
     "editor/index.html": {
       "bytes": 5517,
@@ -42,12 +42,12 @@
       "sha256": "7454d3b9e7080793ea2dd6790136e69568eadbda09fb879ee7efe53172a16c79"
     },
     "launcher.c": {
-      "bytes": 5052,
-      "sha256": "493f2c36c282b540047f1431a6f267f6432439631e547ab022a0832fdf494bad"
+      "bytes": 5767,
+      "sha256": "fc451da361c3890c402fce897e4558520ee36d8a75df058045a2ec501abf7acb"
     },
     "launcher_gui.py": {
-      "bytes": 15989,
-      "sha256": "ed5c7e55b1f3f223dd0111517f9bc46297603d7af3f7b19f0e04b5cb3e1beba5"
+      "bytes": 16970,
+      "sha256": "a11f845888f7a04d79df0fb5d48c6a120949776e3184df2f2f7f5cb8ed99c223"
     },
     "licenses/AFSYS-MIT.txt": {
       "bytes": 1093,
@@ -142,8 +142,8 @@
       "sha256": "137cfddd76e69651ed25d86ea7dfe92c625df3a879c58c19dec4e00db88ed5cc"
     },
     "README.md": {
-      "bytes": 8645,
-      "sha256": "3c3b9b60b4db849c1447cadfa7734e33ee41dfe2a967a618d1c64d7c6d780bd8"
+      "bytes": 9595,
+      "sha256": "e697294ce818245502d37fe4eb1eb550bd679f974b19e6b998c4c02c9bd029da"
     },
     "requirements-media.txt": {
       "bytes": 202,
@@ -1938,8 +1938,8 @@
       "sha256": "95ea20ba19ba34cc1d32f8a803bb5a8bfde19684273230a4bedf2ac0d3a2ae9d"
     },
     "tests/test_launcher_gui.py": {
-      "bytes": 5281,
-      "sha256": "1fa99c476fd3ed89d546afbd42be5a8fbfa797d278186a22e366350e6994242d"
+      "bytes": 6748,
+      "sha256": "ba5f590e27757a40f168c8225dfd28c962c2ad446634b0c8e897fccbbd20a061"
     },
     "tests/test_local_tail.py": {
       "bytes": 1629,
@@ -1954,8 +1954,8 @@
       "sha256": "ecacb38ce2e70714ca49ef7b3092865be63b796db4100f439f6e71e75306cc1b"
     },
     "THIRD-PARTY-NOTICES.md": {
-      "bytes": 780,
-      "sha256": "a7b35650b43c7d4995352a94e2348e1d1417ef2c2dc49b457015f738ce0600b8"
+      "bytes": 2677,
+      "sha256": "1324f8b26f0a26061acac93249c4900fb350ea3bf607bc3d9162dd77071af330"
     },
     "tools/chd_extract.py": {
       "bytes": 28225,
@@ -1989,6 +1989,10 @@
       "bytes": 11221,
       "sha256": "3af943b4af340867899a4debcbc087ad6c009b0c342d451e2fbb27fd714f148e"
     },
+    "tools/package_windows.py": {
+      "bytes": 5055,
+      "sha256": "168507c1ca5e9c6c0ca8c80e6aa66a0cde2480ebdfa04dab9b49d7a4732e3eef"
+    },
     "tools/prepare_local.py": {
       "bytes": 23457,
       "sha256": "dce4f2dcd7c701715f221df6171de04e4a6f0908985f7512a7fcb6f1406857ec"
@@ -2000,6 +2004,10 @@
     "tools/prepare_owned_media.py": {
       "bytes": 10425,
       "sha256": "083c52e95d35706b20fdf94e5ef9d9f2b7bbc7152c8bf5f29ab04cefea61bb6c"
+    },
+    "tools/windows-runtime.json": {
+      "bytes": 405,
+      "sha256": "c318cea4d28f1f097826cfbdf8b9045b57f6142629555686f41c8fe6ce8ce353"
     },
     "translator/libgcc_s_seh-1.dll": {
       "bytes": 150025,
@@ -2018,13 +2026,13 @@
       "sha256": "09fd43bfe27236fedd3a9c889648c0306cc63c560affd78f1b31b13fe6fc7d62"
     },
     "WAR-PC.exe": {
-      "bytes": 15872,
-      "sha256": "d966a7a758f4500d2cdcc253f102f5665b97a60fbedf54b21a5174cfbff1c979"
+      "bytes": 16896,
+      "sha256": "3731e2a68432aa3f284ffc8d9713be9633c60cb7d431cde038d5bf7c3a16c8ee"
     },
     "war_pc.py": {
       "bytes": 6346,
       "sha256": "a1a522e12ae70c681a35ccae81a35f23972e11539a482533712e5bf69a639657"
     }
   },
-  "scope": "Contributor preview 820. Launcher, local generation tools, host sources and editor prototype only. Review licensing and distribution rights before publication."
+  "scope": "Contributor preview 821. Launcher, local generation tools, host sources and editor prototype. Optional Windows tools are pinned separately in tools/windows-runtime.json."
 }

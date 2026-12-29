@@ -2,6 +2,7 @@
 /.private/
 /local-data/
 /build/
+/runtime/
 **/__pycache__/
 *.pyc
 *.chd

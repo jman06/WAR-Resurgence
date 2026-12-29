@@ -18,6 +18,36 @@ class MenuTests(unittest.TestCase):
         self.inputs=[self.path/x for x in ('disk test.chd','rom test.zip','gcc.exe')]
         for f in self.inputs:f.write_bytes(b'placeholder')
         self.data=self.path/'local data'
+        runtime=patch.object(gui,'RUNTIME',self.path/'runtime')
+        self.runtime=runtime.start()
+        self.addCleanup(runtime.stop)
+
+    def test_portable_build_needs_only_media_and_destination(self):
+        for rel in ['bin/gcc.exe','bin/as.exe','bin/ld.exe','include/windows.h']:
+            f=self.runtime/'ucrt64'/rel
+            f.parent.mkdir(parents=True,exist_ok=True)
+            f.write_bytes(b'fixture')
+        jobs=gui.plan(self.data,*self.inputs[:2],'')
+        for _,args in (jobs[2],jobs[4]):
+            self.assertEqual(args[args.index('--toolchain')+1],self.runtime/'ucrt64/bin')
+        try:root=gui.tk.Tk()
+        except gui.tk.TclError:self.skipTest('No window service')
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        app=gui.Launcher(root,self.data)
+        self.assertEqual(app.current,'import')
+        self.assertNotIn(str(app.gcc),[str(e.cget('textvariable')) for e in app.inputs])
+        with patch.object(gui.filedialog,'askopenfilename',side_effect=[str(p) for p in self.inputs[:2]]):
+            for pick in app.actions[:2]:pick.invoke()
+        with patch.object(gui,'Thread') as t:
+            app.begin('import')
+            t.assert_called_once()
+        self.assertTrue(app.busy)
+
+    def test_incomplete_bundle_does_not_use_an_unrelated_compiler(self):
+        self.runtime.mkdir()
+        with self.assertRaisesRegex(ValueError,'entire Windows ZIP'):
+            gui.plan(self.data,*self.inputs)
 
     def test_forwards_only_selected_inputs_to_import(self):
         steps=gui.plan(self.data,*self.inputs)
