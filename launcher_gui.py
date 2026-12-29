@@ -120,6 +120,11 @@ class Launcher:
         root.configure(bg=BG)
         root.protocol('WM_DELETE_WINDOW',self.close)
         self.data=tk.StringVar(value=str(folder or remembered()))
+        # Keep the working installation selected until a new build passes its check.
+        destination=Path(self.data.get())
+        if destination.is_dir() and destination.name:
+            destination=destination.with_name(destination.name+'-820')
+        self.destination=tk.StringVar(value=str(destination))
         self.chd,self.rom,self.gcc=[tk.StringVar() for _ in range(3)]
         self.busy=False
         self.messages=Queue()
@@ -129,7 +134,7 @@ class Launcher:
         head.pack(fill='x',padx=28,pady=(20,12))
         label(head,'WAR',21,ACCENT,True).pack(side='left')
         label(head,'  RESURGENCE',21,INK,True).pack(side='left')
-        label(head,'UNOFFICIAL    /    819',9,MUTED,True).pack(side='right')
+        label(head,'UNOFFICIAL    /    820',9,MUTED,True).pack(side='right')
         nav=tk.Frame(root,bg=BG)
         nav.pack(fill='x',padx=28)
         self.pages={}
@@ -202,11 +207,11 @@ class Launcher:
 
     def setup_import(self):
         p=self.pages['import']
-        label(p,'Import your game files',16,INK,True).pack(fill='x')
+        label(p,'Import CHD and ROM ZIP',16,INK,True).pack(fill='x')
         label(p,'Use your own March 23 WAR 1.5 disk and matching ROM ZIP. Keep the CHD in place after setup.',10,MUTED,
               wraplength=670).pack(fill='x',pady=(0,10))
         for title,var,kind in [('Disk  ·  CHD',self.chd,'chd'),('ROMs  ·  ZIP',self.rom,'rom'),
-                               ('Compiler',self.gcc,'gcc'),('New folder',self.data,'new')]:
+                               ('Compiler',self.gcc,'gcc'),('New folder',self.destination,'new')]:
             self.field(p,title,var,kind)
         label(p,'Select MinGW UCRT64’s gcc.exe. Allow 6 GB for the new folder outside this project.',
               10,MUTED,wraplength=670).pack(fill='x',pady=(8,12))
@@ -229,7 +234,10 @@ class Launcher:
             b=button(row,title,lambda k=key:self.begin(k),key=='play')
             b.pack(side='left',padx=(0,8))
             self.actions.append(b)
-        label(p,'Campaign progress beyond level 3 is untested. Network play is unavailable.',10,MUTED,
+        self.import_button=button(row,'Import CHD + ZIP',lambda:self.show('import'))
+        self.import_button.pack(side='left')
+        self.actions.append(self.import_button)
+        label(p,'The full campaign still needs testing. Network play is unavailable.',10,MUTED,
               wraplength=650).pack(fill='x',pady=(10,0))
 
     def setup_help(self):
@@ -253,7 +261,7 @@ class Launcher:
         try:
             folder=self.data.get()
             if action=='import':
-                jobs=plan(folder,self.chd.get(),self.rom.get(),self.gcc.get())
+                jobs=plan(self.destination.get(),self.chd.get(),self.rom.get(),self.gcc.get())
             else:
                 private_path(folder,new=False)
                 jobs=[('Running the game' if action=='play' else 'Checking the installation',
@@ -289,6 +297,7 @@ class Launcher:
                     if len(text)>170:messagebox.showerror('Setup or game stopped',text,parent=self.root)
                 else:
                     self.progress.configure(value=n)
+                    if text=='import':self.data.set(self.destination.get())
                     self.show('play')
                     note='Game closed. Your settings are saved locally.' if text=='play' else 'Ready to play. Your installation passed verification.'
                     try:remember(self.data.get())

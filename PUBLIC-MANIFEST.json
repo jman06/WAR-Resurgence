@@ -18,8 +18,8 @@
       "sha256": "a8e24e7322dded368572bd0b64784a47145620d01423fcce6f35e6fdbcc81421"
     },
     "DEVELOPMENT-STATUS.md": {
-      "bytes": 5573,
-      "sha256": "c6599dd1458bd6e5600ae646299d28808d7affc155c7f4a62a1663deb12678d5"
+      "bytes": 5897,
+      "sha256": "f9c66fe5232bac170f53fbaa3ec66e95aa83a23b76adeda484579a3295be19fa"
     },
     "editor/index.html": {
       "bytes": 5517,
@@ -46,8 +46,8 @@
       "sha256": "493f2c36c282b540047f1431a6f267f6432439631e547ab022a0832fdf494bad"
     },
     "launcher_gui.py": {
-      "bytes": 15405,
-      "sha256": "5cc382aeb0f3e0d1f6a9d3798c650ff783173c3abfe2a318d3bd63516edff760"
+      "bytes": 15989,
+      "sha256": "ed5c7e55b1f3f223dd0111517f9bc46297603d7af3f7b19f0e04b5cb3e1beba5"
     },
     "licenses/AFSYS-MIT.txt": {
       "bytes": 1093,
@@ -142,8 +142,8 @@
       "sha256": "137cfddd76e69651ed25d86ea7dfe92c625df3a879c58c19dec4e00db88ed5cc"
     },
     "README.md": {
-      "bytes": 8515,
-      "sha256": "2fe543085a622d86900d4dc6e601a619ab858b166b0c10109d85df39a5b28410"
+      "bytes": 8645,
+      "sha256": "3c3b9b60b4db849c1447cadfa7734e33ee41dfe2a967a618d1c64d7c6d780bd8"
     },
     "requirements-media.txt": {
       "bytes": 202,
@@ -1938,8 +1938,8 @@
       "sha256": "95ea20ba19ba34cc1d32f8a803bb5a8bfde19684273230a4bedf2ac0d3a2ae9d"
     },
     "tests/test_launcher_gui.py": {
-      "bytes": 4675,
-      "sha256": "752e979825fba5240468db70e10dabbb8d8ea217bef489df9802ee426169e382"
+      "bytes": 5281,
+      "sha256": "1fa99c476fd3ed89d546afbd42be5a8fbfa797d278186a22e366350e6994242d"
     },
     "tests/test_local_tail.py": {
       "bytes": 1629,
@@ -1994,8 +1994,8 @@
       "sha256": "dce4f2dcd7c701715f221df6171de04e4a6f0908985f7512a7fcb6f1406857ec"
     },
     "tools/prepare_native.py": {
-      "bytes": 166223,
-      "sha256": "7c0dedf23b09b1c8bcb9b127681117687065eb4951ed784d552b99c38c1f881a"
+      "bytes": 166279,
+      "sha256": "b312efc929d25218f6ec6847cdab48fea620a2582a471a94528f92e5cb079753"
     },
     "tools/prepare_owned_media.py": {
       "bytes": 10425,
@@ -2026,5 +2026,5 @@
       "sha256": "a1a522e12ae70c681a35ccae81a35f23972e11539a482533712e5bf69a639657"
     }
   },
-  "scope": "Contributor preview 819. Launcher, local generation tools, host sources and editor prototype only. Review licensing and distribution rights before publication."
+  "scope": "Contributor preview 820. Launcher, local generation tools, host sources and editor prototype only. Review licensing and distribution rights before publication."
 }

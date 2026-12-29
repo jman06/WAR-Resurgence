@@ -168,7 +168,8 @@ CACHED = (
     # Both bodies must be generated from the player's verified disk.
     ("guts_original_80019cc0", 0x80019CC0, 0x80019E04),
     ("guts_original_80019e04", 0x80019E04, 0x80019E58),
-    ("guts_original_80019e58", 0x80019E58, 0x8001A11C),
+    ("guts_original_80019e58", 0x80019E58, 0x8001A0C4),
+    ("guts_original_8001a0c4", 0x8001A0C4, 0x8001A11C),
     ("guts_original_8001a11c", 0x8001A11C, 0x8001A1C8),
     ("guts_original_8001a1c8", 0x8001A1C8, 0x8001A384),
     ("guts_original_8001a384", 0x8001A384, 0x8001A47C),

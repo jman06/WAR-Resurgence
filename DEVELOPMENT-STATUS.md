@@ -1,14 +1,15 @@
-# Contributor preview 819
+# Contributor preview 820
 
-The contributor kit retains the 760 host baseline and 813 scheduling policy. Three tested gameplay fixes from the private branch are included. The independent launcher now offers local import and a controls guide. Building locally still requires the supported game revision, a Windows Python installation with Tk, the pinned preparation dependencies and MinGW UCRT64 GCC.
+The contributor kit retains the 760 host baseline and 813 scheduling policy. Preview 820 adds the final boss cleanup routine to the local generator. The independent launcher now offers local import and a controls guide. Building locally still requires the supported game revision, a Windows Python installation with Tk, the pinned preparation dependencies and MinGW UCRT64 GCC.
 
 ## Evidence and limits
 
 | Check | Result | Limit |
 | --- | --- | --- |
-| Human campaign session | Standard mode in private 816 reached the middle of level 3 and stopped at an unregistered indirect call. The earlier level-two routine ran twice. | No human completion of level 3. Nothing past level 3 has been tested. |
+| Human campaign session | Standard mode in private 816 reached the middle of level 3 and stopped at an unregistered indirect call. The earlier level-two routine ran twice. | A continuous run through level 3 and the later missions remains unverified. |
+| Final boss | A separate level 8 playtest stopped during laser fire when the game requested an unregistered cleanup routine. | A repeat of the fight is needed to confirm the fix in live play. |
 | Private 818 campaign replay | All 21,666 controller changes and six world and actor markers matched. The missing routine returned correctly. The test continued for ten simulated seconds, holding the final input. | A silent replay cannot evaluate live sound or the feel of a physical mouse. |
-| Contributor generation | The local translator emitted both callable routines with the same operations as the private fixes after normalizing internal label names. | The contributor build does not inherit private profile-guided optimization. |
+| Contributor generation | The local translator emitted three callable routines with the same operations as the private fixes after normalizing internal label names. | The contributor build does not inherit private profile-guided optimization. |
 | Contributor mouse paths | Synthetic relative USB and remote fallback motion produced equal horizontal response before and after the delayed actor marker. | More hardware and human tests are welcome. |
 | LAN and level authoring | Local lobby model and JSON grid editor have offline tests. | No verified network session or in-game custom map. |
 
@@ -16,10 +17,10 @@ On the test laptop, 892 active gameplay windows averaged about 57.5% of intended
 
 ## Changes for implementers
 
-- `tools/prepare_native.py` splits the verified March 23 executable at `0x80019E04` and `0x80031FC4`. These are independent entry points called from `0x800491C0` and `0x80049160`. The local generator writes the translated bodies and dispatch table into the player's separate game folder. An unknown destination still stops execution.
+- `tools/prepare_native.py` splits the verified March 23 executable at `0x80019E04`, `0x8001A0C4` and `0x80031FC4`. These are independent entry points called from `0x800491C0` and `0x80049160`. The local generator writes the translated bodies and dispatch table into the player's separate game folder. An unknown destination still stops execution.
 - `source/inputs/include-000/native_diagnostic.c` clears previous motion and enables positional aim when a campaign world opens. The class-5 actor remains a separate diagnostic. On level three, original aim routines were already running more than 30 seconds before that marker. Entering a menu restores menu input.
 - `source/inputs/include-010/war_live_view.c` adds the in-game **How to Play** option. It releases mouse capture while the guide is open and restores focus on return.
-- `launcher_gui.py` uses the same validated preparation commands as the CLI. Game files, generated source, profiles, saves and logs stay outside the checkout. The launcher remembers only the installation path.
+- `launcher_gui.py` opens the importer from the Play screen or the Import Game Files tab. It keeps the previous game folder selected until the new installation passes its checks. Game files, generated source, profiles, saves and logs stay outside the checkout. The launcher remembers only the installation path.
 - The local bootstrap observes 16 sound firmware sites during bounded execution with no visible gameplay or live audio. Specialization requires complete, consistent observations. A failed build leaves its diagnostics in the private data folder. Start a fresh import in a new folder or review the specific stage before retrying.
 
 ## Command line and tests

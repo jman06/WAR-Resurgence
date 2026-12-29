@@ -8,11 +8,11 @@
 
 ## What works today
 
-| Area | Status in contributor preview 819 |
+| Area | Status in contributor preview 820 |
 | --- | --- |
 | Game setup | Select a supported CHD and ROM ZIP on the main screen. The importer validates both files and creates a private installation. |
-| Single player | A private Windows playtest reached the middle of level 3. **Play beyond level 3 has not been tested.** The rest of level 3 also needs a human playthrough. |
-| Recent fixes | Two missing entity routines are generated from local media. Mouse look switches on at world load, including the beginning of level 3. |
+| Single player | A campaign playtest reached mid-level 3. A separate test started directly on level 8 and reached the final boss. **A full campaign playthrough is still unverified.** |
+| Recent fixes | The local generator now includes a third missing entity routine used in the final boss fight. Mouse look switches on at world load, including the beginning of level 3. |
 | Rendering and audio | DirectX 12 rendering and DCS audio work in the private test. Speed varies by hardware. Audio can break up when simulation falls behind. |
 | Multiplayer | The offline lobby model is available for experiments. No live LAN matches have been verified. |
 | Level design | The [layout editor](editor/index.html) can save and reopen grid sketches. Its maps cannot yet be loaded in the game. |
@@ -34,7 +34,7 @@ Supply your own **March 23 WAR 1.5 CHD** (typically `warfa15.chd`) and matching 
    .\WAR-PC.exe --python $python
    ```
 
-2. Select **Import Game Files** on the main screen. Browse for the CHD, ROM ZIP and `gcc.exe` in the UCRT64 `bin` folder. Choose a **new** game folder outside the checkout. For example, use `C:\Games\WAR-Resurgence-data` if `C:\Games` exists.
+2. Choose **Import CHD + ZIP** on the Play screen or open the **Import Game Files** tab. Browse for the CHD, ROM ZIP and `gcc.exe` in the UCRT64 `bin` folder. Choose a **new** game folder outside the checkout. For example, use `C:\Games\WAR-Resurgence-data` if `C:\Games` exists.
 3. Choose **Import and Build**. Setup checks the files, decodes the disk, generates local code, builds the runtime and verifies the result. Keep the CHD in place. The launcher never downloads game files or overwrites an existing installation.
 4. Choose **Play → Play Game**. Press **1** to insert a credit and **2** to start. Choose a character with the arrows and left-click to confirm. Press **Esc → Options → How to Play** for the controls.
 
@@ -59,7 +59,7 @@ An example of why contributors matter is the level-three stop. The original game
 
 | Priority | Work to take on |
 | --- | --- |
-| Campaign reliability | Finish level 3, test later levels and bosses, try every weapon and check death, restart and level transitions. |
+| Campaign reliability | Finish level 3, test the remaining campaign in order, retry the laser against the final boss, try every weapon and check death, restart and level transitions. |
 | CPU, GPU and sound | Measure emulated time against wall time. Profile CPU scheduling, DSP cost, GPU waits and framebuffer transfers. Compare integrated and discrete GPUs. Preserve correct speed on faster computers. |
 | Original LAN | Start with two PCs, then four. Verify joining, respawning, scoring, level changes, disconnects and desynchronization. |
 | Up to eight players | Explore a separate expanded LAN mode with additional spawn points, scoreboards and synchronized game state. Preserve the original four-player rules. |

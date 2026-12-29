@@ -67,6 +67,11 @@ class MenuTests(unittest.TestCase):
         for key in ('play','help','import'):
             app.tabs[key].invoke()
             self.assertEqual(app.current,key)
+        app.tabs['play'].invoke()
+        app.import_button.invoke()
+        self.assertEqual(app.current,'import')
+        app.destination.set(str(self.path/'new install'))
+        self.assertEqual(app.data.get(),str(self.data))
         with patch.object(gui.filedialog,'askopenfilename',side_effect=[str(p) for p in self.inputs]):
             for pick in app.actions[:3]:pick.invoke()
         self.assertEqual([app.chd.get(),app.rom.get(),app.gcc.get()],[str(p) for p in self.inputs])
@@ -75,9 +80,16 @@ class MenuTests(unittest.TestCase):
             app.begin('import')
             self.assertEqual(t.call_count,1)
             self.assertTrue(app.busy)
+        app.messages.put(('done',6,'import'))
+        with patch.object(gui,'remember') as save:app.poll()
+        self.assertEqual(app.current,'play')
+        self.assertEqual(app.data.get(),str(self.path/'new install'))
+        save.assert_called_once_with(app.data.get())
 
     def test_dispatch_splits_are_contiguous_and_unique(self):
-        for start,entry,end in [(0x80019CC0,0x80019E04,0x80019E58),(0x80031914,0x80031FC4,0x80032300)]:
+        for start,entry,end in [(0x80019CC0,0x80019E04,0x80019E58),
+                                (0x80019E58,0x8001A0C4,0x8001A11C),
+                                (0x80031914,0x80031FC4,0x80032300)]:
             spans=[(a,b) for _,a,b in prepare_native.CACHED if a<end and b>start]
             self.assertEqual(spans,[(start,entry),(entry,end)])
 
