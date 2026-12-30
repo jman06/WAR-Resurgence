@@ -10,6 +10,9 @@ sys.dont_write_bytecode = True
 sys.path.insert(0,str(Path(__file__).resolve().parent/'tools'))
 import prepare_local as local
 import hardware_profile as profiles
+import campaign
+import lan
+from contextlib import nullcontext
 import prepare_owned_media as owned
 
 
@@ -43,6 +46,13 @@ def checked_runtime(data):
     return data,native,payload,inputs,phase
 
 
+def cpu_mode(path):
+    if path.is_file():
+        value=local.file(path,64).read_text(encoding='ascii',errors='replace').strip()
+        if value in campaign.CPU_MODES:return value
+    return 'auto'
+
+
 def main():
     if not sys.argv[1:] or sys.argv[1]=='gui':
         sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -53,7 +63,11 @@ def main():
     parser.add_argument('action',choices=('check','play'))
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--renderer',choices=('dx12','gpu','software'),default='dx12')
-    parser.add_argument('--schedule',choices=('auto','os','performance','four'),default='auto')
+    parser.add_argument('--schedule',choices=campaign.CPU_MODES)
+    parser.add_argument('--mission',choices=('N',*campaign.LEVELS),default='N')
+    parser.add_argument('--lan-role',choices=('host','join'))
+    parser.add_argument('--lan-ip')
+    parser.add_argument('--lan-group',choices=list('ABCD'),default='A')
     args = parser.parse_args()
     try:
         data,native,payload,inputs,phase = checked_runtime(args.data)
@@ -61,6 +75,13 @@ def main():
             print('Validated user-local media and execution files. Mode:',phase)
             print('No game, window, audio endpoint or network was opened.')
             return
+        link=None
+        if args.lan_role:
+            if args.mission!='N':raise ValueError('Use the full game for LAN testing')
+            if local.read_json(native.parent/'BUILD-RESULT.json').get('lan_protocol')!=1:
+                raise ValueError('LAN requires a new installation built with preview 823 or later')
+            link=lan.Link(args.lan_role,args.lan_group,args.lan_ip or '',os.environ.pop('WAR_ROOM_CODE',''),
+                          lambda note:print('LAN '+note,flush=True))
         # This path is invoked only when a user explicitly asks to play.
         # No NVRAM or profile from the developer's private build is shipped.
         state = data/'state'
@@ -69,7 +90,15 @@ def main():
             if not state.is_dir():raise ValueError('Private state must be a directory')
         else:
             state.mkdir()
-        for name in ('war-nvram.bin','host-settings.ini'):
+        # A direct start has its own NVRAM. Mouse and video settings are shared.
+        save=state/'war-nvram.bin'
+        if link:
+            save=state/('lan-'+args.lan_role+'.bin')
+        if args.mission!='N':
+            save=state/('mission-'+campaign.LEVELS[args.mission][1]+'.bin')
+            if not save.exists() and (state/'war-nvram.bin').is_file():
+                with save.open('xb') as f:f.write(local.file(state/'war-nvram.bin',65536).read_bytes())
+        for name in (save.name,'host-settings.ini','host-settings.ini.display.ini'):
             path = state/name
             if path.exists():
                 local.file(path,65536)
@@ -86,26 +115,39 @@ def main():
         session.mkdir()
         env = {k:v for k,v in os.environ.items() if not k.startswith(('WAR_','DCS_','GCOV_'))}
         env.update(WAR_DEFER_COUNT='1',WAR_DX12_PACKED_TEXELS='0',WAR_GPU_PRESENTER='0')
+        preference=state/'cpu-choice.txt'
+        schedule=args.schedule or cpu_mode(preference)
+        env['WAR_CPU_CHOICE']=schedule
         # CPU hints are allow-listed. Never read arbitrary command lines from a profile.
-        selected={'os':'B','performance':'A','four':'C'}.get(args.schedule)
+        selected={'os':'B','performance':'A','four':'C'}.get(schedule)
         if selected is None:
             host=profiles.machine(local.fingerprint(native),profiles.key(['contributor-760',args.renderer,local.fingerprint(payload)]))
             cache=state/'hardware-profile.json'
             if cache.exists():local.file(cache,65536)
             selected=profiles.read(cache,host)
         cfg=profiles.MODES[selected]
-        command = [str(native),str(payload),'--sound-rom',inputs['SoundRom'],
+        scenario=campaign.scenario(args.mission,payload,session)
+        command = [str(native),str(scenario),'--sound-rom',inputs['SoundRom'],
             '--disk-image',inputs['DiskImage'],'--renderer',args.renderer,'--renderer-threads',str(cfg['workers']),
             '--live-window','--bounded-session-trace','--calibration-sweep-complete',
             '--dsp-static-ops','--fifo-header-cache','--instruction-limit',str(2**64-65537),
-            '--nvram-file',str(state/'war-nvram.bin'),'--host-settings',str(state/'host-settings.ini')]
+            '--nvram-file',str(save),'--host-settings',str(state/'host-settings.ini')]
         if cfg['pin']: command.append('--prefer-performance-cores')
-        with (session/'trace.txt').open('xb') as output:
+        if link:
+            env.update(WAR_LAN_MAP=link.name,WAR_LAN_ROLE=link.role,WAR_LAN_GROUP=link.group)
+        with (link or nullcontext()), (session/'trace.txt').open('xb') as output:
             result = subprocess.run(command,cwd=session,stdin=subprocess.DEVNULL,stdout=output,
                 stderr=subprocess.STDOUT,env=env,
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
-        (session/'result.json').write_text(json.dumps(dict(exit=result.returncode,
-            private_runtime=phase,source='User-local validated CHD/ROM preparation'),indent=2)+'\n')
+        choice=session/'cpu-choice.txt'
+        if choice.is_file():
+            value=local.file(choice,64).read_text(encoding='ascii',errors='replace')
+            if value in campaign.CPU_MODES:
+                temp=state/(session.name+'.tmp')
+                with temp.open('x',encoding='ascii') as f:f.write(value)
+                temp.replace(preference)
+        (session/'result.json').write_text(json.dumps(dict(exit=result.returncode,mission=args.mission,schedule=schedule,
+            private_runtime=phase,lan=link.stats if link else None,source='User-local validated CHD/ROM preparation'),indent=2)+'\n')
         manual_close = False
         if result.returncode == 3:
             trace = local.file(session/'trace.txt',16*1024**2).read_text(errors='replace')
@@ -113,6 +155,7 @@ def main():
         if result.returncode not in (0,1) and not manual_close:
             raise RuntimeError('Game stopped; the private session log was preserved')
     except (ValueError,OSError,RuntimeError,subprocess.SubprocessError) as error:
+        if args.lan_role:parser.exit(2,f'LAN test stopped. {error}\n')
         parser.exit(2,f'WAR-PC is not ready to play: {error}.\n'
             'Prepare a new private directory with your own supported CHD and ROM ZIP first.\n')
 

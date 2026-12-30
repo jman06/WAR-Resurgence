@@ -1,8 +1,8 @@
-# Offline extension tracks
+# Extension plans
 
 ## Original LAN mode
 
-Keep the four original slots and saves separate from any expanded protocol. Reproduce host and client menus, settings persistence and local identities first. Verify on two authorized machines, then four. Compare world state on join, simultaneous start, death and respawn, pickup contention, score, level exit, disconnect, late packets, rejoin, host exit and version mismatch. Record delay, lost inputs and divergence. The lobby model is a synthetic test fixture. It sends nothing and implements no cabinet protocol.
+Keep the four original slots and saves separate from any expanded protocol. The [two-PC test](README.md#two-pc-lan-test) connects a pair of virtual Ethernet devices. Verify on two authorized machines, then four. Compare world state on join, simultaneous start, death and respawn, pickup contention, score, level exit, disconnect, late packets, rejoin, host exit and version mismatch. Record delay, lost inputs and divergence. The lobby model is a synthetic test fixture. It sends nothing and implements no cabinet protocol.
 
 ## Arena experiment
 

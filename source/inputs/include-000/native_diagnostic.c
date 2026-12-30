@@ -2786,6 +2786,7 @@ RecompFunction *war_lookup(gpr target)
         case 0x800c2e64u: return guts_smc_write_worker;
         case 0x800c3d80u: return guts_smc_tx_worker;
         case 0x800c4688u: return guts_smc_irq;
+        case 0x800c3f58u: return guts_smc_rx_worker;
         case 0x800c417cu: return guts_smc_irq_worker;
         case 0x80092db0u: return guts_original_80092db0;
         case 0x800c3bbcu: return guts_original_800c3bbc;

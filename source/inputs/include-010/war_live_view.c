@@ -5,7 +5,17 @@
 #include <limits.h>
 #include <stdlib.h>
 
-enum { WAR_HELP_CONTROLS = 57001 };
+enum { WAR_HELP_CONTROLS = 57001, CPU_AUTO = 57010, CPU_WINDOWS, CPU_PREFER, CPU_FOUR };
+
+/* These settings take effect on a fresh launch, when the host creates its
+   worker pool. The launcher only accepts these four fixed values. */
+static const char *const cpu_names[]={"auto","os","performance","four"};
+static unsigned cpu_choice(void)
+{
+    const char *mode=getenv("WAR_CPU_CHOICE");
+    for(unsigned i=0;i<4;i++)if(mode && !strcmp(mode,cpu_names[i]))return i;
+    return 0;
+}
 
 #include "precision_wait199.h"
 #include "guest_speed_display.h"
@@ -322,6 +332,7 @@ static void refresh_options(WarLiveView *v,bool resize)
 static HMENU make_options(void)
 {
     HMENU bar=CreateMenu(),options=CreatePopupMenu(),video=CreatePopupMenu(),audio=CreatePopupMenu(),mouse=CreatePopupMenu(),lan=CreatePopupMenu();
+    HMENU cpu=NULL;
     if (!bar || !options || !video || !audio || !mouse || !lan) goto failed;
     const bool ok=AppendMenuA(video,MF_STRING,WAR_OPT_RENDERER_SOFTWARE,"Software renderer") &&
         AppendMenuA(video,MF_STRING,WAR_OPT_RENDERER_GPU,"Direct3D 11 GPU (experimental)") &&
@@ -373,15 +384,27 @@ static HMENU make_options(void)
         AppendMenuA(lan,MF_STRING,WAR_OPT_LAN_GROUP_C,"Group C") &&
         AppendMenuA(lan,MF_STRING,WAR_OPT_LAN_GROUP_D,"Group D") &&
         AppendMenuA(lan,MF_SEPARATOR,0,NULL) &&
-        AppendMenuA(lan,MF_STRING|MF_GRAYED,0,"Offline framework; connections unavailable");
+        AppendMenuA(lan,MF_STRING|MF_GRAYED,0,getenv("WAR_LAN_MAP")?"LAN test active - changes apply next time":"Start a LAN test from the launcher");
     if (!ok) goto failed;
     if (!AppendMenuA(options,MF_POPUP,(UINT_PTR)video,"Video")) goto failed;
     video=NULL;
+    if(getenv("WAR_CPU_CHOICE")){
+        cpu=CreatePopupMenu();
+        if(!cpu || !AppendMenuA(cpu,MF_STRING,CPU_AUTO,"Automatic (recommended)") ||
+           !AppendMenuA(cpu,MF_STRING,CPU_WINDOWS,"Windows scheduling / 8 workers") ||
+           !AppendMenuA(cpu,MF_STRING,CPU_PREFER,"Prefer performance cores / 8 workers") ||
+           !AppendMenuA(cpu,MF_STRING,CPU_FOUR,"Windows scheduling / 4 workers") ||
+           !AppendMenuA(cpu,MF_SEPARATOR,0,NULL) ||
+           !AppendMenuA(cpu,MF_STRING|MF_GRAYED,0,"Changes apply next launch") ||
+           !AppendMenuA(options,MF_POPUP,(UINT_PTR)cpu,"CPU scheduling"))goto failed;
+        CheckMenuRadioItem(cpu,CPU_AUTO,CPU_FOUR,CPU_AUTO+cpu_choice(),MF_BYCOMMAND);
+        cpu=NULL;
+    }
     if (!AppendMenuA(options,MF_POPUP,(UINT_PTR)audio,"Audio")) goto failed;
     audio=NULL;
     if (!AppendMenuA(options,MF_POPUP,(UINT_PTR)mouse,"Mouse")) goto failed;
     mouse=NULL;
-    if (!AppendMenuA(options,MF_POPUP,(UINT_PTR)lan,"LAN settings (offline)")) goto failed;
+    if (!AppendMenuA(options,MF_POPUP,(UINT_PTR)lan,"LAN defaults")) goto failed;
     lan=NULL;
     if (!AppendMenuA(options,MF_SEPARATOR,0,NULL) ||
         !AppendMenuA(options,MF_STRING,WAR_HELP_CONTROLS,"&How to Play...") ||
@@ -396,6 +419,7 @@ static HMENU make_options(void)
     if (!AppendMenuA(bar,MF_STRING|MF_GRAYED,0,"WAR-PC v" WAR_PC_VERSION)) goto failed;
     return bar;
 failed:
+    if (cpu) DestroyMenu(cpu);
     if (video) DestroyMenu(video);
     if (audio) DestroyMenu(audio);
     if (mouse) DestroyMenu(mouse);
@@ -653,6 +677,18 @@ static LRESULT CALLBACK live_messages(HWND window, UINT msg, WPARAM wp, LPARAM l
             v->capture_requested=capture && !menu && GetForegroundWindow()==window;
             end_host_pause(v,4u);update_pointer(v);return 0;
         }
+        if(id>=CPU_AUTO && id<=CPU_FOUR && getenv("WAR_CPU_CHOICE")){
+            /* Session working directory is created fresh by war_pc.py. */
+            FILE *file=fopen("cpu-choice.txt","wb");
+            bool saved=false;
+            if(file){
+                int rc=fputs(cpu_names[id-CPU_AUTO],file);
+                saved=fclose(file)==0 && rc>=0;
+            }
+            if(saved)CheckMenuRadioItem(v->menu,CPU_AUTO,CPU_FOUR,id,MF_BYCOMMAND);
+            else MessageBoxW(window,L"Unable to save the CPU setting.",L"WAR Resurgence",MB_ICONWARNING);
+            return 0;
+        }
         if(id==WAR_OPT_MOUSE_SLIDER){show_mouse_slider758(v);return 0;}
         const unsigned widths[]={640,960,1280,1920,2560,3840};
         const unsigned game[]={64,32,16,8},menu[]={16,8,4,2};
@@ -700,7 +736,7 @@ static LRESULT CALLBACK live_messages(HWND window, UINT msg, WPARAM wp, LPARAM l
             else v->options.lan_group=id-WAR_OPT_LAN_GROUP_A;
             refresh_options(v,false);
             const bool saved=war_live_save_settings(v);
-            SetWindowTextA(window,saved?"WAR-PC v" WAR_PC_VERSION " - offline LAN settings saved":
+            SetWindowTextA(window,saved?"WAR-PC v" WAR_PC_VERSION " - LAN defaults saved":
                 "WAR-PC v" WAR_PC_VERSION " - LAN settings changed; save failed");
             return 0;
         }

@@ -12,7 +12,7 @@ import prepare_local as local
 
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=ROOT/'tools/windows-runtime.json'
-FOLDER='WAR-Resurgence-821'
+FOLDER='WAR-Resurgence-823'
 PACKAGES=('numpy-2.5.5','soundfile-0.14.0','cffi-2.1.1','pycparser-3.12','typing_extensions-4.16.0')
 
 def walk(root,folder):
@@ -79,7 +79,7 @@ def package(python,site,ucrt,output):
             for name,(p,expected) in sorted(entries.items()):
                 data=p.read_bytes()
                 if hashlib.sha256(data).hexdigest()!=expected:raise ValueError('Input changed during packaging')
-                entry=zipfile.ZipInfo(FOLDER+'/'+prefix+name,date_time=(2026,12,29,0,0,0))
+                entry=zipfile.ZipInfo(FOLDER+'/'+prefix+name,date_time=(2026,12,30,0,0,0))
                 z.writestr(entry,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)
     print(output.name,output.stat().st_size,'bytes',local.fingerprint(output))
 

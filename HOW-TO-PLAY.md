@@ -1,6 +1,8 @@
 # How to Play
 
-Select **Play → Play Game** in the launcher. For setup, see [Import Game Files](README.md#get-started).
+Open **Mission Select**. Press **N** for the full campaign. **D, O, A, G, F, M** start missions 1 through 6. **H** starts Hive Ship and **B** starts the bonus stage. You can also click any mission. See [Install Game](README.md#get-started).
+
+Press **Esc** during play. Choose **Options** and **Video** for the renderer, or **CPU scheduling** to choose the worker settings for your next launch.
 
 ## Start a campaign
 
@@ -30,4 +32,8 @@ Select **Play → Play Game** in the launcher. For setup, see [Import Game Files
 - **Slow play or choppy audio?** Note your CPU, GPU, Windows version, renderer, power source and the scene. A high display frame rate can coexist with slow game time.
 - **Game closed unexpectedly?** Open the latest session folder in your private game data and look for lines beginning with `STOP`. Share the stop reason, address, level and what you were doing. Omit personal paths and keep the full log, saves and game files private.
 
-Live multiplayer is still under development. **LAN settings (offline)** cannot start an online match.
+## LAN Test
+
+Open **LAN Test** in the launcher. Choose **Play solo and host** to start right away, or **Join a host** to connect with a private IP, group and room code. **Options > LAN defaults** stores preferences for next time. Set the original cabinet color and server role with **F2**. LAN play uses separate saves. A connection can be established after startup. Mid-level entry and synchronized matches are still unverified.
+
+See the [two-PC instructions](README.md#two-pc-lan-test).

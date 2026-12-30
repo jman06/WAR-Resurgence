@@ -2332,6 +2332,7 @@ CACHED = (
     ("guts_smc_initialize_registers", 0x800C3B34, 0x800C3BBC),
     ("guts_original_800c3bbc", 0x800C3BBC, 0x800C3D48),
     ("guts_smc_tx_worker", 0x800C3D80, 0x800C3F58),
+    ("guts_smc_rx_worker", 0x800C3F58, 0x800C417C),
     ("guts_smc_irq_worker", 0x800C417C, 0x800C4688),
     ("guts_smc_irq", 0x800C4688, 0x800C46D8),
     ("guts_initialize_smc", 0x800C46D8, 0x800C47BC),

@@ -18,8 +18,8 @@
       "sha256": "a8e24e7322dded368572bd0b64784a47145620d01423fcce6f35e6fdbcc81421"
     },
     "DEVELOPMENT-STATUS.md": {
-      "bytes": 5826,
-      "sha256": "d7c0c36e0090242f1daf7a9b45af411e65adb8ab4b681bbcef7dffeede5c4e83"
+      "bytes": 7059,
+      "sha256": "07d8e22a12cc9a1f2147135072faaec06850bd960dbcac8a2a643153318a4731"
     },
     "editor/index.html": {
       "bytes": 5517,
@@ -30,12 +30,12 @@
       "sha256": "1663b46e7e847d0fad0634fd8a06d688c650c81838109491a44f274293e9b2c6"
     },
     "EXTENSIONS.md": {
-      "bytes": 2059,
-      "sha256": "4cf78d051bde91fb93c3f1b37fca935b4275097aafcf3c8f9e20b66ab68b46d7"
+      "bytes": 2076,
+      "sha256": "2f09543190f56d04ac80823e806cbd3ef2304451271320d20493b904bd3e13f0"
     },
     "HOW-TO-PLAY.md": {
-      "bytes": 1930,
-      "sha256": "3c9210ee619d520f628e852aa42e8da0fb7d6988e1cde4c4851df3139d2eeb01"
+      "bytes": 2605,
+      "sha256": "79114d0dfba5f541de6cd3688f88915ca27d3c892ea469f768971def5bf587b9"
     },
     "INTELLECTUAL-PROPERTY.md": {
       "bytes": 1396,
@@ -46,8 +46,8 @@
       "sha256": "fc451da361c3890c402fce897e4558520ee36d8a75df058045a2ec501abf7acb"
     },
     "launcher_gui.py": {
-      "bytes": 16970,
-      "sha256": "a11f845888f7a04d79df0fb5d48c6a120949776e3184df2f2f7f5cb8ed99c223"
+      "bytes": 27642,
+      "sha256": "1430810e9eb0c3572b2b67bf1bd5ad4fe736cdf1539be7fe1a8cf012e8d875a0"
     },
     "licenses/AFSYS-MIT.txt": {
       "bytes": 1093,
@@ -142,8 +142,8 @@
       "sha256": "137cfddd76e69651ed25d86ea7dfe92c625df3a879c58c19dec4e00db88ed5cc"
     },
     "README.md": {
-      "bytes": 9595,
-      "sha256": "e697294ce818245502d37fe4eb1eb550bd679f974b19e6b998c4c02c9bd029da"
+      "bytes": 12168,
+      "sha256": "23a3d24c9af13fc8e97371d816b4f763d06cd44e47f475573f42b94a79aeefc5"
     },
     "requirements-media.txt": {
       "bytes": 202,
@@ -162,8 +162,8 @@
       "sha256": "30d04ac484bcc5e6e2c0632674ca41d232aa84673d14b14200d4cd8d8b833008"
     },
     "source/inputs/include-000/native_diagnostic.c": {
-      "bytes": 195481,
-      "sha256": "0bdb1f3df49f94fd81e4c7365854ce183bb7e38b7136fd5e1e16d8e23d31bc8e"
+      "bytes": 195534,
+      "sha256": "7ff0da8eb33bde699ab1e69713cfcc2bb8c152fc62eeb3c27aa31df13d9b44e7"
     },
     "source/inputs/include-001/cabinet_input.h": {
       "bytes": 1923,
@@ -589,9 +589,13 @@
       "bytes": 1038,
       "sha256": "dea7b3b6d4e3131083a969934b160e2e29eac650c9802cc3ea432b49ef4d9f00"
     },
+    "source/inputs/include-006/lan_device.h": {
+      "bytes": 2956,
+      "sha256": "79be946c879ec0274547731c7c3ba21aa6ecded6c1c0875df43b4ee35ce735a1"
+    },
     "source/inputs/include-006/vegas_bus.c": {
-      "bytes": 77754,
-      "sha256": "146f1b27e4ed5cc4b0a6a9013acad40d38afc8237b776dcd11f3b8e140eabaee"
+      "bytes": 78551,
+      "sha256": "df349e24680b4dd2c38fcd105a7f0386df11957f944fa85db78f4ac8b14c76c3"
     },
     "source/inputs/include-007/cabinet_input.h": {
       "bytes": 1923,
@@ -1042,8 +1046,8 @@
       "sha256": "a19f6859d4cb514ab3f18f5d0621e1cc843fc0334ee51eab462774dd053bcc7a"
     },
     "source/inputs/include-010/war_live_view.c": {
-      "bytes": 57847,
-      "sha256": "c82ae84fb37e4ddbca298811f8a226872840b3c396c136251717fb19ce13dd96"
+      "bytes": 59721,
+      "sha256": "82704d560530a3ffbcc6de5e5dc8c20d2551d030f96df5abfe991e346b60445b"
     },
     "source/inputs/include-010/war_live_view.h": {
       "bytes": 5478,
@@ -1910,8 +1914,8 @@
       "sha256": "a9ca0437f247cd931ea263eb392bdc25b76e707f7062610de43e406c25024f53"
     },
     "TEST-CHECKLIST.md": {
-      "bytes": 2366,
-      "sha256": "2d271ed527ebc9a65b7ee6a89c964b74c94e92794c075f1af4fbc841d7a707f4"
+      "bytes": 2826,
+      "sha256": "8a147abba505ab1651b5dafe65abebb11f6e4b2e9eeeff296f10739b649bd549"
     },
     "tests/editor.cjs": {
       "bytes": 1815,
@@ -1937,9 +1941,21 @@
       "bytes": 2649,
       "sha256": "95ea20ba19ba34cc1d32f8a803bb5a8bfde19684273230a4bedf2ac0d3a2ae9d"
     },
+    "tests/test_install.py": {
+      "bytes": 5617,
+      "sha256": "769de983440e82a39bd521a86c0e47bf5477b339f252b3e406a1003461958561"
+    },
+    "tests/test_lan.py": {
+      "bytes": 4209,
+      "sha256": "254cf04b28bd4561542e77e515737a7f74ea5b9a1d762a36f55dae680cc693a7"
+    },
+    "tests/test_lan_device.c": {
+      "bytes": 1475,
+      "sha256": "14d7e30ad7eb3b358c7f2fd3c4813a92ca62ce0c0c1a579c84557ee88e5051b0"
+    },
     "tests/test_launcher_gui.py": {
-      "bytes": 6748,
-      "sha256": "ba5f590e27757a40f168c8225dfd28c962c2ad446634b0c8e897fccbbd20a061"
+      "bytes": 6843,
+      "sha256": "7cf1b06630a56c6d26a5cb78caca9d7c2b8d44dbb4b36d994a24ac99d2925ac9"
     },
     "tests/test_local_tail.py": {
       "bytes": 1629,
@@ -1956,6 +1972,10 @@
     "THIRD-PARTY-NOTICES.md": {
       "bytes": 2677,
       "sha256": "1324f8b26f0a26061acac93249c4900fb350ea3bf607bc3d9162dd77071af330"
+    },
+    "tools/campaign.py": {
+      "bytes": 1319,
+      "sha256": "6eb92b7af388d6da93cc1681cc8962f102e7ae28532d9363d26d363a5a26a544"
     },
     "tools/chd_extract.py": {
       "bytes": 28225,
@@ -1981,6 +2001,14 @@
       "bytes": 6523,
       "sha256": "b967235008d3fd295f736b2a355a7ad5dc3060b8b01002f7c6bcd35d39bb12d0"
     },
+    "tools/install.py": {
+      "bytes": 8212,
+      "sha256": "f967ce5080e224752808fbef35076f6fe033eddb7f42c69782cd09f730929245"
+    },
+    "tools/lan.py": {
+      "bytes": 8270,
+      "sha256": "041a2ff8d4b9219df4dc72ab4a5487d692c6d47d5245074bd215024ecabeae18"
+    },
     "tools/lobby_model.py": {
       "bytes": 1105,
       "sha256": "d936a224ec86ac01499948f07c773c8dcdbd1d0bd7197fb16f37aea331959989"
@@ -1991,15 +2019,15 @@
     },
     "tools/package_windows.py": {
       "bytes": 5055,
-      "sha256": "168507c1ca5e9c6c0ca8c80e6aa66a0cde2480ebdfa04dab9b49d7a4732e3eef"
+      "sha256": "0e720e3fb4cba639fa4195927723c04d8a47c5cf626d5f49af7d0d5c4962f036"
     },
     "tools/prepare_local.py": {
-      "bytes": 23457,
-      "sha256": "dce4f2dcd7c701715f221df6171de04e4a6f0908985f7512a7fcb6f1406857ec"
+      "bytes": 23472,
+      "sha256": "e46b5e653ce31a8fdf09f7553ee67417db7a6e40a9e4c4db99ff5170aacde77f"
     },
     "tools/prepare_native.py": {
-      "bytes": 166279,
-      "sha256": "b312efc929d25218f6ec6847cdab48fea620a2582a471a94528f92e5cb079753"
+      "bytes": 166331,
+      "sha256": "11e4f7ae10c8c3313685c4c2698c4d60f29c580a41f289da780fe98a18e1ab84"
     },
     "tools/prepare_owned_media.py": {
       "bytes": 10425,
@@ -2030,9 +2058,9 @@
       "sha256": "3731e2a68432aa3f284ffc8d9713be9633c60cb7d431cde038d5bf7c3a16c8ee"
     },
     "war_pc.py": {
-      "bytes": 6346,
-      "sha256": "a1a522e12ae70c681a35ccae81a35f23972e11539a482533712e5bf69a639657"
+      "bytes": 8685,
+      "sha256": "340a1209ace7eb2b042a38c42b1767405bfc97b88780ee26dedf16de0a2015b3"
     }
   },
-  "scope": "Contributor preview 821. Launcher, local generation tools, host sources and editor prototype. Optional Windows tools are pinned separately in tools/windows-runtime.json."
+  "scope": "Contributor preview 823. Launcher, local generation tools, host sources and editor prototype. Optional Windows tools are pinned separately in tools/windows-runtime.json."
 }

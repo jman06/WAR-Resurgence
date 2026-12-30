@@ -4,35 +4,54 @@
 
 **An unofficial Windows x64 compatibility project for War: Final Assault.** Play the original arcade campaign with a mouse and keyboard using game files you supply. The launcher builds a game-specific runtime on your own PC.
 
-[Setup](#get-started) · [How to Play](HOW-TO-PLAY.md) · [Development status](DEVELOPMENT-STATUS.md) · [Roadmap](#where-help-is-needed) · [Contributing](CONTRIBUTING.md)
+[Install](#get-started) | [Controls](HOW-TO-PLAY.md) | [LAN test](#two-pc-lan-test) | [Test results](DEVELOPMENT-STATUS.md) | [Roadmap](#where-help-is-needed) | [Contribute](CONTRIBUTING.md)
 
-## What works today
+## Preview 823
 
-| Area | Status in contributor preview 821 |
-| --- | --- |
-| Game setup | Select a supported CHD and ROM ZIP on the main screen. The importer validates both files and creates a private installation. |
-| Single player | A campaign playtest reached mid-level 3. A separate test started directly on level 8 and reached the final boss. **A full campaign playthrough is still unverified.** |
-| Recent fixes | The local generator now includes a third missing entity routine used in the final boss fight. Mouse look switches on at world load, including the beginning of level 3. |
-| Rendering and audio | DirectX 12 rendering and DCS audio work in the private test. Speed varies by hardware. Audio can break up when simulation falls behind. |
-| Multiplayer | The offline lobby model is available for experiments. No live LAN matches have been verified. |
-| Level design | The [layout editor](editor/index.html) can save and reopen grid sketches. Its maps cannot yet be loaded in the game. |
+**Performance is the priority for the next releases.** The game is playable on tested hardware, but it is still being optimized for different CPUs and GPUs. A high frame rate can mask slow game time. When the simulation falls behind, movement may feel slow and audio can cut out. Upcoming work will focus on CPU scheduling, audio processing and reducing the amount of data copied back from the GPU.
 
-The contributor build and the private performance build have different compilation settings. See [what was tested](DEVELOPMENT-STATUS.md) before comparing results.
+[Windows x64 downloads](https://github.com/jman06/WAR-Resurgence/releases) include the compiler and Python. Bring your own **CHD ZIP** and **ROM ZIP**. Setup builds the game locally and can create a desktop shortcut.
+
+### What works and what needs testing
+
+| Area | Available today | Still needs testing |
+| --- | --- | --- |
+| Campaign | Full campaign and direct starts for all eight stages, including the bonus stage | A continuous playthrough past the middle of level 3. Direct starts do not verify progression. |
+| Stability | Added routines for crashes in level 3 and during the final fight | Replay the final boss with the laser and test rocket impacts, deaths and restarts. |
+| Mouse and keyboard | WASD, mouse aim, firing and updated aim handling at level transitions | Check the start of level 3 with USB mice and Remote Desktop. |
+| Graphics and audio | DirectX rendering, software fallback and DCS sound | Compare simulation speed and audio dropouts on different hardware. |
+| LAN | Optional two-PC host and join test. Local frame transfer and reconnect tested. | Cabinet discovery, synchronized gameplay, joining mid-level and finishing a match on two PCs. |
+| Level editor | [Save and reopen layout sketches](editor/index.html) | Loading custom maps in the game is still planned. |
+
+See [test results and limitations](DEVELOPMENT-STATUS.md) for the measurements from the private test build. The contributor build uses different compiler settings.
 
 ## Get started
 
-Use Windows x64 and allow at least 6 GB free for game data, plus space for the extracted launcher and temporary compiler files.
+Use Windows x64 and allow at least 7 GB free for game data, plus space for the extracted launcher and temporary compiler files.
 
-Supply your own **March 23 WAR 1.5 CHD** (typically `warfa15.chd`) and matching **ROM ZIP** (typically `warfa.zip`). The archive must contain the supported `warboot.v19` and `warsnd.106` entries at its root. The verified `war42ce.bin` is also recognized. Only known revisions and encodings pass the checks. Renaming another version will not make it compatible.
+The **CHD** field opens ZIP files first. Choose the archive containing your disk. Setup looks through folders and selects the supported WAR 1.5 disk by content, even if the ZIP contains several revisions. If you already extracted the disk, choose **Loose CHD** in the picker.
+
+For **ROM ZIP**, choose the separate ROM archive. It must contain the supported `warboot.v19` and `warsnd.106` entries at its root. The verified `war42ce.bin` is also recognized. Only known revisions and encodings pass the checks. Renaming another version will not make it compatible.
 
 ### Portable Windows ZIP
 
-1. From [Releases](https://github.com/jman06/WAR-Resurgence/releases), choose **WAR-Resurgence-821-Windows-x64.zip**. GitHub's automatic source archives omit the portable tools.
+1. From [Releases](https://github.com/jman06/WAR-Resurgence/releases), choose **WAR-Resurgence-823-Windows-x64.zip**. GitHub's automatic source archives omit the portable tools.
 2. Extract the whole ZIP to a short local path such as `C:\Games`. Double-click **WAR-PC.exe** inside the extracted folder. The launcher uses the included Python, Tk, media libraries and compiler without changing your system settings.
-3. Select **Import Game Files**, choose your CHD and ROM ZIP, then accept the new game folder or choose a new one outside the application folder. Select **Import and Build**. Setup can take several minutes.
-4. Leave the CHD in place. On subsequent runs open **WAR-PC.exe** and select **Play Game**. Press **1** for a credit and **2** to start.
+3. On **Install Game**, select both ZIPs and a new or empty install folder. The desktop shortcut is enabled by default. Choose **Install Game** to copy the inputs, prepare the local runtime and verify the installation.
+4. Open **WAR Resurgence** from your desktop or run `Launcher/WAR-PC.exe` inside the installation. Keep its **Launcher**, **Game** and **Media** folders together. The installer and original downloads can be stored separately.
+5. Press **N** for the campaign or use a mission key below. Press **1** to add a credit, then **2** to start.
 
-If the launcher asks for a compiler, check that you extracted the Windows ZIP and kept its `runtime` folder alongside the executable. See [portable components and source information](THIRD-PARTY-NOTICES.md).
+| Key | Destination |
+| --- | --- |
+| N | Full campaign with your normal save |
+| D, O, A | 1 Drop Zone, 2 Outer Bunkers, 3 The Arena |
+| G, F, M | 4 The Barracks, 5 Factory Gates, 6 Munitions Line |
+| H | 7 Hive Ship, the boss stage |
+| B | 8 Final Assault, the bonus stage |
+
+The first six missions have the six hidden Pentabolt pieces. In campaign play, all six unlock the secret eighth stage after Hive Ship. Direct starts use separate mission saves and never award pieces to your campaign. Press **Esc** in the game to access **Options**. Change the renderer under **Video** or select **CPU scheduling** for the next launch.
+
+If you see a compiler picker, check that you extracted the entire Windows ZIP with its `runtime` folder. See [component and source information](THIRD-PARTY-NOTICES.md).
 
 ### Developer setup from source
 
@@ -47,13 +66,22 @@ Install Python 3.13 with Tk and MinGW-w64 UCRT64 with GCC. Keep the project fold
    .\WAR-PC.exe --python $python
    ```
 
-2. Choose **Import CHD + ZIP** on the Play screen or open the **Import Game Files** tab. Browse for the CHD, ROM ZIP and `gcc.exe` in the UCRT64 `bin` folder. Choose a **new** game folder outside the checkout. For example, use `C:\Games\WAR-Resurgence-data` if `C:\Games` exists.
-3. Choose **Import and Build**. Setup checks the files, decodes the disk, generates local code, builds the runtime and verifies the result. Keep the CHD in place. The launcher never downloads game files or overwrites an existing installation.
-4. Choose **Play → Play Game**. Press **1** to insert a credit and **2** to start. Choose a character with the arrows and left-click to confirm. Press **Esc → Options → How to Play** for the controls.
+2. Choose **Install Game**. Select the disk, ROM ZIP, UCRT64 compiler and a new or empty install folder. A source checkout still uses that Python environment.
+3. Choose **Install Game** and allow the local build to finish. With the portable download the tools are included and setup asks only for game files and a destination.
 
-To reopen the launcher, use `.\WAR-PC.exe --python "$env:LOCALAPPDATA\WAR-Resurgence-Python\Scripts\python.exe"`. Double-clicking `WAR-PC.exe` uses an active virtual environment or a registered Python 3.13 installation, or asks for `python.exe`. Use the same Python environment in which you installed the dependencies.
+**Already have an installation?** Select **Install Game** and **Open existing installation**. Choose the installation root or its game data folder. Older installations keep their original native features. Rebuild in a new folder to pick up changes to the in-game menu.
 
-**Already have a local installation?** Use **Play → Browse** and select its game folder. Choose **Check Installation** to validate it without starting a game. To pick up new translated routines or host changes from this release, build into a new folder. Keep your existing folder and saves intact.
+## Two-PC LAN test
+
+Use a **new 823 installation on both PCs**. Opening a previous installation keeps its older network device. Mission Select stays offline. LAN uses separate host and join saves.
+
+1. On the first PC, open **LAN Test** and select **Host a game**. Choose the private IPv4 address of the network shared by both PCs and a group from A to D. Share the IP, group and generated room code privately with the other player.
+2. Choose **Play solo and host**. Start immediately or wait at the title screen. The host keeps listening while the game runs. A second PC can connect later. The arcade game decides when it can enter play.
+3. On the other PC, open **LAN Test**, select **Join a host**, enter the same address, group and code, then choose **Join game**.
+4. On each cabinet press **F2**. In **Game Adjustments**, use the same **Color** on both and set **Server** to **Yes** only on the host. Run **Network Test** on both. Return to the title screen and try starting together. The launcher group pairs the two PCs. Cabinet settings are separate.
+5. Close the game to stop hosting. If you report a problem, include whether the launcher connected, whether the cabinet saw its peer and the first point where play diverged.
+
+Use a trusted private network. The host listens on TCP port 32823 on the selected address. The room code authenticates the connection. Traffic is unencrypted. Avoid public networks and port forwarding. Windows may ask for private network access. This preview leaves firewall rules unchanged. The address 127.0.0.1 is for local testing only.
 
 ## How this differs from MAME
 
@@ -74,7 +102,7 @@ An example of why contributors matter is the level-three stop. The original game
 | --- | --- |
 | Campaign reliability | Finish level 3, test the remaining campaign in order, retry the laser against the final boss, try every weapon and check death, restart and level transitions. |
 | CPU, GPU and sound | Measure emulated time against wall time. Profile CPU scheduling, DSP cost, GPU waits and framebuffer transfers. Compare integrated and discrete GPUs. Preserve correct speed on faster computers. |
-| Original LAN | Start with two PCs, then four. Verify joining, respawning, scoring, level changes, disconnects and desynchronization. |
+| Original LAN | Verify two PCs before extending the transport to four. Verify joining, respawning, scoring, level changes, disconnects and desynchronization. |
 | Up to eight players | Explore a separate expanded LAN mode with additional spawn points, scoreboards and synchronized game state. Preserve the original four-player rules. |
 | Level editor | Extend the offline prototype into a creator for original multiplayer arenas and new campaign levels. Add geometry, collision, spawns, pickups, objectives and AI navigation. |
 | HD graphics | Explore optional higher-resolution rendering, improved texture filtering and widescreen UI. Keep an original presentation mode for visual comparisons. |

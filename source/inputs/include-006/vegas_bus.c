@@ -211,8 +211,11 @@ static void timekeeper_advance(VegasBus *bus, uint64_t cpu_steps)
     }
 }
 
+#include "lan_device.h"
+
 static void smc_advance(VegasBus *bus, uint64_t steps)
 {
+    if (lan_slots) lan_poll(bus,steps);
     if (!bus->smc_tx_steps) return;
     if (steps < bus->smc_tx_steps) {
         bus->smc_tx_steps -= steps;
@@ -224,11 +227,15 @@ static void smc_advance(VegasBus *bus, uint64_t steps)
     /* The Vegas WAR reference config has no external carrier. The chip
        still completes the packet and reports the enabled carrier errors. */
     uint16_t status = (bank0[1] & 0x4000u) | 1u;
-    if (bank0[0] & 0x0400u) status |= 0x0400u;
-    if (bank0[0] & 0x1000u) status |= 0x0020u;
+    if (lan_slots) {
+        lan_transmit(bus->smc_tx_packet);
+    } else {
+        if (bank0[0] & 0x0400u) status |= 0x0400u;
+        if (bank0[0] & 0x1000u) status |= 0x0020u;
+    }
     if (status & 0x0420u) bank0[0] &= ~1u;
     bank0[1] = status;
-    bank2[6] |= 0x24u;
+    bank2[6] |= lan_slots ? 4u : 0x24u;
     if (bus->smc_registers[1][6] & 0x0800u) {
         bank2[1] |= 0x8000u;
     } else {
@@ -1287,6 +1294,7 @@ static void smc_reset(VegasBus *bus)
         {0, 0x8000, 0x8080, 0, 0, 0, 4},
         {0, 0, 0, 0, 0x3030, 0x3345, 0x331f}
     };
+    lan_attach();
     memcpy(bus->smc_registers, reset, sizeof reset);
     bus->smc_bank = 0;
     bus->smc_tx_steps = 0;
@@ -1298,12 +1306,13 @@ static bool smc_data(VegasBus *bus, bool write, uint64_t *value)
 {
     uint16_t *bank = bus->smc_registers[2];
     const unsigned pointer = bank[3], position = pointer & 0x7ffu;
-    if ((pointer & 0x8000u) || (bank[1] & 0x80ffu) ||
+    const bool rx=(pointer&0x8000u)!=0 || (lan_slots && (bank[1]&0xffu)==1u);
+    if ((rx ? (!lan_slots || write || (bank[2]&0x8000u)) : (bank[1]&0x80ffu)!=0) ||
         position + 1 >= sizeof bus->smc_tx_packet ||
         write == ((pointer & 0x2000u) != 0))
         return false;
 
-    uint8_t *data = &bus->smc_tx_packet[position];
+    uint8_t *data = (rx ? lan_rx : bus->smc_tx_packet)+position;
     if (write) {
         data[0] = (uint8_t)*value;
         data[1] = (uint8_t)(*value >> 8);
@@ -1365,12 +1374,22 @@ static bool smc_access(VegasBus *bus, unsigned word, bool write, uint64_t *value
             regs[2] = 0x8080u;
             regs[6] = (uint16_t)((regs[6] & 0xff00u) | 4u);
             return true;
+        case 0x60:
+        case 0x80:
+            if (!lan_slots) return false;
+            regs[2]=(regs[2]&0xffu)|0x8000u;
+            regs[6]&=~1u;
+            return true;
         case 0x70:
             bus->smc_tx_complete = false;
             regs[2] |= 0x80u;
             regs[6] &= ~2u;
             return true;
         case 0xa0:
+            if (lan_slots && (regs[1]&0xffu)==1u) {
+                regs[1]&=0xff00u;
+                return true;
+            }
             if ((regs[1] & 0xffu) != 0 || bus->smc_tx_steps) return false;
             regs[1] |= 0x8000u;
             return true;
@@ -1647,10 +1666,13 @@ static uint8_t pic_serial_byte(unsigned index)
 {
     /* Virtual board 337123456, reference manufacturing date 1999-12-11.
        Use zero for the two encoding salts to keep the diagnostic reproducible. */
+    /* Each linked cabinet needs a distinct virtual board number. */
+    const char *role=getenv("WAR_LAN_ROLE");
+    const unsigned last=role && !strcmp(role,"join") ? 7u : 6u;
     const unsigned date = 372u * 19u + 31u * 11u + 11u;
     const uint32_t fields[] = {
         (3u * 10u + 1u * 100u) * 0x245u + 0x3d74u,
-        (4u + 6u * 10u + 3u * 100u + 7u * 10000u) * 0x107fu + 0x71e259u,
+        (4u + last * 10u + 3u * 100u + 7u * 10000u) * 0x107fu + 0x71e259u,
         (2u + 5u * 10u + 3u * 100u) * 0x1bcdu + 0x1f3f0u
     };
     if (index < 3) return fields[0] >> (8 * index);

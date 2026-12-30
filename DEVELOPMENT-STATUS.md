@@ -1,4 +1,4 @@
-# Contributor preview 821
+# Contributor preview 823
 
 The contributor kit retains the 760 host baseline, 813 scheduling policy and 820 final boss cleanup routine. The Windows ZIP includes a local Python interpreter, Tk, the media libraries and a UCRT64 compiler. A source checkout still uses developer-installed tools. Both require the supported game revision.
 
@@ -11,16 +11,24 @@ The contributor kit retains the 760 host baseline, 813 scheduling policy and 820
 | Private 818 campaign replay | All 21,666 controller changes and six world and actor markers matched. The missing routine returned correctly. The test continued for ten simulated seconds, holding the final input. | A silent replay cannot evaluate live sound or the feel of a physical mouse. |
 | Contributor generation | The local translator emitted three callable routines with the same operations as the private fixes after normalizing internal label names. | The contributor build does not inherit private profile-guided optimization. |
 | Contributor mouse paths | Synthetic relative USB and remote fallback motion produced equal horizontal response before and after the delayed actor marker. | More hardware and human tests are welcome. |
-| LAN and level authoring | Local lobby model and JSON grid editor have offline tests. | No verified network session or in-game custom map. |
+| CHD import | The installer selected a nested CHD from a multi-disk ZIP, validated the disk and decoded it for local generation. | Only the known disk encoding passes validation. |
+| LAN transport | Two native test processes on one Windows PC exchanged 130 frames in each direction without drops. Separate loopback checks covered late connection, reconnection and rejection of mismatched groups and codes. | No verified two-PC gameplay, mid-level entry or synchronized match. |
+| Level authoring | JSON grid editor has offline tests. | No verified in-game custom map. |
 
 On the test laptop, 892 active gameplay windows averaged about 57.5% of intended speed. The host received enough audio for roughly the same fraction of real time. The complete live run recorded 1,957 underruns. GPU synchronization reported no failures, while frame swaps caused 32,828 of 33,773 framebuffer readbacks. High GPU transfer volume and sound timing deserve separate measurements. These numbers describe a single private session.
+
+## LAN diagnostics
+
+The launcher starts a private TCP connection only for LAN Test. Two bounded shared-memory queues connect each Windows process to its own emulated Ethernet device. The translator includes the receive worker at 0x800C3F58. Preview 823 requires a fresh native build. The offline lobby model is independent of this transport.
+
+After exit, inspect the LAN section of the latest local session result. Connections count authenticated links. Sent and received count transported frames, not synchronized game ticks. Dropped counts full inbound queues. Preserve the distinction between those counts, a successful cabinet Network Test and a playable match. Keep IP addresses, room codes, paths and session files private.
 
 ## Changes for implementers
 
 - `tools/prepare_native.py` splits the verified March 23 executable at `0x80019E04`, `0x8001A0C4` and `0x80031FC4`. These are independent entry points called from `0x800491C0` and `0x80049160`. The local generator writes the translated bodies and dispatch table into the player's separate game folder. An unknown destination still stops execution.
 - `source/inputs/include-000/native_diagnostic.c` clears previous motion and enables positional aim when a campaign world opens. The class-5 actor remains a separate diagnostic. On level three, original aim routines were already running more than 30 seconds before that marker. Entering a menu restores menu input.
 - `source/inputs/include-010/war_live_view.c` adds the in-game **How to Play** option. It releases mouse capture while the guide is open and restores focus on return.
-- `launcher_gui.py` opens the importer from the Play screen or the Import Game Files tab. It keeps the previous game folder selected until the new installation passes its checks. Game files, generated source, profiles, saves and logs stay outside the checkout. The launcher remembers only the installation path.
+- `launcher_gui.py` offers Mission Select, Install Game, LAN Test and How to Play. Direct missions run from a temporary payload copy with separate saved progress. It keeps the previous game folder selected until the new installation passes its checks. Game files, generated source, profiles, saves and logs stay outside the checkout. The launcher remembers only the installation path.
 - The local bootstrap observes 16 sound firmware sites during bounded execution with no visible gameplay or live audio. Specialization requires complete, consistent observations. A failed build leaves its diagnostics in the private data folder. Start a fresh import in a new folder or review the specific stage before retrying.
 
 ## Command line and tests

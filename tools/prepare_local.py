@@ -393,7 +393,7 @@ def build(data, toolchain, phase):
     native = out/'war_startup.exe'
     # Libraries follow object inputs so ordinary static dependencies resolve.
     runner([str(gcc),*map(str,objects),*links,'-o',str(native)],out,'link',seconds=900,env=env)
-    result = dict(version=1,phase=phase,native=str(native),sha256=fingerprint(native),reused_objects=reused,
+    result = dict(version=1,lan_protocol=1,phase=phase,native=str(native),sha256=fingerprint(native),reused_objects=reused,
         locally_generated_game_code=True,public_distributable=False,gameplay_verified=False)
     (out/'BUILD-RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
     (out/'REBUILD-INPUTS.json').write_text(json.dumps(dict(version=1,

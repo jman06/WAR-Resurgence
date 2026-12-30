@@ -35,6 +35,7 @@ class MenuTests(unittest.TestCase):
         root.withdraw()
         self.addCleanup(root.destroy)
         app=gui.Launcher(root,self.data)
+        app.destination.set(str(self.data))
         self.assertEqual(app.current,'import')
         self.assertNotIn(str(app.gcc),[str(e.cget('textvariable')) for e in app.inputs])
         with patch.object(gui.filedialog,'askopenfilename',side_effect=[str(p) for p in self.inputs[:2]]):
@@ -93,6 +94,7 @@ class MenuTests(unittest.TestCase):
         root.withdraw()
         self.addCleanup(root.destroy)
         app=gui.Launcher(root,self.data)
+        app.destination.set(str(self.data))
         self.assertEqual(app.current,'import')
         for key in ('play','help','import'):
             app.tabs[key].invoke()
@@ -113,7 +115,7 @@ class MenuTests(unittest.TestCase):
         app.messages.put(('done',6,'import'))
         with patch.object(gui,'remember') as save:app.poll()
         self.assertEqual(app.current,'play')
-        self.assertEqual(app.data.get(),str(self.path/'new install'))
+        self.assertEqual(app.data.get(),str(self.path/'new install'/'Game'))
         save.assert_called_once_with(app.data.get())
 
     def test_dispatch_splits_are_contiguous_and_unique(self):
