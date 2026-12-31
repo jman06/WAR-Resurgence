@@ -4,9 +4,45 @@
 
 **An unofficial Windows x64 compatibility project for War: Final Assault.** Play the original arcade campaign with a mouse and keyboard using game files you supply. The launcher builds a game-specific runtime on your own PC.
 
-[Install](#get-started) | [Controls](HOW-TO-PLAY.md) | [LAN test](#two-pc-lan-test) | [Test results](DEVELOPMENT-STATUS.md) | [Roadmap](#where-help-is-needed) | [Contribute](CONTRIBUTING.md)
+[Install](#get-started) | [ZIP contents](#whats-inside-each-zip) | [Controls](HOW-TO-PLAY.md) | [LAN test](#two-pc-lan-test) | [Test results](DEVELOPMENT-STATUS.md) | [Roadmap](#where-help-is-needed) | [Contribute](CONTRIBUTING.md)
 
-## Preview 823
+## What's inside each ZIP?
+
+**Extract the [Windows launcher ZIP](https://github.com/jman06/WAR-Resurgence/releases/latest). Keep your two game ZIPs compressed.** Open **WAR-PC.exe**, select **Install Game** and choose your own game files as shown below.
+
+| Launcher field | Choose this ZIP | Required contents |
+| --- | --- | --- |
+| **CHD** | `warfa-chd.zip` | `warfa15.chd` |
+| **ROM ZIP** | `warfa.zip` | `warboot.v19` and `warsnd.106` |
+
+### `warfa.zip` goes in **ROM ZIP**
+
+Both files must be at the top level of the ZIP, outside any subfolder.
+
+| File | Size in Windows | Needed for setup |
+| --- | ---: | --- |
+| `warboot.v19` | 512 KB | Required for startup |
+| `warsnd.106` | 32 KB | Required for sound |
+
+Setup also accepts the verified `war42ce.bin` if your archive includes it.
+
+### `warfa-chd.zip` goes in **CHD**
+
+You may see three disks in this ZIP. Setup finds the supported WAR 1.5 disk automatically, even inside a subfolder. **Only `warfa15.chd` is required.** You can leave the other two disks in the ZIP.
+
+| File | Size in Windows | Needed for setup |
+| --- | ---: | --- |
+| `warfa.chd` | 809,910 KB | Optional, ignored |
+| `warfa15.chd` | 233,719 KB | **Required** |
+| `warfaa.chd` | 235,155 KB | Optional, ignored |
+
+The sizes above are the uncompressed sizes shown in Windows Explorer. Setup verifies the file contents, so renaming a different disk won’t make it compatible. If you already extracted `warfa15.chd`, choose **Loose CHD** in the file picker.
+
+**If import fails**, check that the two ZIPs are in the correct fields. A nested ROM folder or another ZIP inside the ROM ZIP will fail validation. A disk archive containing only `warfa.chd` or `warfaa.chd` is missing the supported disk. [See installation steps](#portable-windows-zip).
+
+## Windows preview 824
+
+Download the Windows ZIP under **Releases** for the tabbed game settings and the latest mission fixes. The source checkout here is still at 823. The latest crash fixes need more gameplay testing.
 
 **Performance is the priority for the next releases.** The game is playable on tested hardware, but it is still being optimized for different CPUs and GPUs. A high frame rate can mask slow game time. When the simulation falls behind, movement may feel slow and audio can cut out. Upcoming work will focus on CPU scheduling, audio processing and reducing the amount of data copied back from the GPU.
 
@@ -29,13 +65,9 @@ See [test results and limitations](DEVELOPMENT-STATUS.md) for the measurements f
 
 Use Windows x64 and allow at least 7 GB free for game data, plus space for the extracted launcher and temporary compiler files.
 
-The **CHD** field opens ZIP files first. Choose the archive containing your disk. Setup looks through folders and selects the supported WAR 1.5 disk by content, even if the ZIP contains several revisions. If you already extracted the disk, choose **Loose CHD** in the picker.
-
-For **ROM ZIP**, choose the separate ROM archive. It must contain the supported `warboot.v19` and `warsnd.106` entries at its root. The verified `war42ce.bin` is also recognized. Only known revisions and encodings pass the checks. Renaming another version will not make it compatible.
-
 ### Portable Windows ZIP
 
-1. From [Releases](https://github.com/jman06/WAR-Resurgence/releases), choose **WAR-Resurgence-823-Windows-x64.zip**. GitHub's automatic source archives omit the portable tools.
+1. From [Releases](https://github.com/jman06/WAR-Resurgence/releases), choose **WAR-Resurgence-824-Windows-x64.zip**. GitHub's automatic source archives omit the portable tools.
 2. Extract the whole ZIP to a short local path such as `C:\Games`. Double-click **WAR-PC.exe** inside the extracted folder. The launcher uses the included Python, Tk, media libraries and compiler without changing your system settings.
 3. On **Install Game**, select both ZIPs and a new or empty install folder. The desktop shortcut is enabled by default. Choose **Install Game** to copy the inputs, prepare the local runtime and verify the installation.
 4. Open **WAR Resurgence** from your desktop or run `Launcher/WAR-PC.exe` inside the installation. Keep its **Launcher**, **Game** and **Media** folders together. The installer and original downloads can be stored separately.
@@ -73,7 +105,7 @@ Install Python 3.13 with Tk and MinGW-w64 UCRT64 with GCC. Keep the project fold
 
 ## Two-PC LAN test
 
-Use a **new 823 installation on both PCs**. Opening a previous installation keeps its older network device. Mission Select stays offline. LAN uses separate host and join saves.
+Use the **same Windows build on both PCs**. Opening a previous installation keeps its older network device. Mission Select stays offline. LAN uses separate host and join saves.
 
 1. On the first PC, open **LAN Test** and select **Host a game**. Choose the private IPv4 address of the network shared by both PCs and a group from A to D. Share the IP, group and generated room code privately with the other player.
 2. Choose **Play solo and host**. Start immediately or wait at the title screen. The host keeps listening while the game runs. A second PC can connect later. The arcade game decides when it can enter play.
