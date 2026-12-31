@@ -44,7 +44,13 @@ The sizes above are the uncompressed sizes shown in Windows Explorer. Setup veri
 
 Download the Windows ZIP under **Releases** for the tabbed game settings and the latest mission fixes. The source checkout here is still at 823. The latest crash fixes need more gameplay testing.
 
-**Performance is the priority for the next releases.** The game is playable on tested hardware, but it is still being optimized for different CPUs and GPUs. A high frame rate can mask slow game time. When the simulation falls behind, movement may feel slow and audio can cut out. Upcoming work will focus on CPU scheduling, audio processing and reducing the amount of data copied back from the GPU.
+### Performance and game speed
+
+Depending on your CPU, GPU and the scene, you may see **roughly 30–60 FPS**. This is an estimate. Frame rates can fall outside that range.
+
+The window title shows two numbers. **FPS** counts frames displayed per second. **Guest** estimates how fast the arcade game is running relative to its intended speed. The target is **100% Guest**. For example, at 60 FPS and 60% Guest, the picture can look smooth while movement feels slow and audio cuts out.
+
+**Improving game speed across different PCs is a top priority.** If you see a slowdown, please include your CPU, GPU, mission, what was happening on screen, and both readings from the window title in your [issue report](https://github.com/jman06/WAR-Resurgence/issues).
 
 [Windows x64 downloads](https://github.com/jman06/WAR-Resurgence/releases) include the compiler and Python. Bring your own **CHD ZIP** and **ROM ZIP**. Setup builds the game locally and can create a desktop shortcut.
 
@@ -126,14 +132,24 @@ Use a trusted private network. The host listens on TCP port 32823 on the selecte
 
 An example of why contributors matter is the level-three stop. The original game asked for a function at an address inside a larger translated region. Naming the missing entry point lets the local translator generate a callable function. A recorded controller replay can then show whether it returns at the right point. [Technical notes and checks](DEVELOPMENT-STATUS.md) explain how to reproduce this work.
 
+### What we plan to optimize
+
+When you fire a weapon, the game updates the shot, sends a sound command and queues graphics work. Those tasks share the arcade machine's timing. The sound processor and graphics hardware handle separate parts of the action.
+
+- **MIPS game code.** Setup uses static recompilation to translate much of the arcade CPU code into C and compile it for Windows ahead of time. We want to measure how much time the PC still spends looking up indirect calls and checking device timing.
+- **DCS audio.** The digital signal processor (DSP) runs sound firmware. Setup already specializes selected DSP instructions using a short local run. We want to speed up the most frequently executed audio code while keeping the audio buffer supplied.
+- **Voodoo graphics.** The renderer processes the arcade game's drawing commands. We want to reduce waits between the CPU and GPU and avoid copying frame data back to the CPU when the game doesn't need it.
+
+We will compare the same gameplay on different PCs, tracking Guest speed, frame times and audio dropouts. The goal is to keep the game running at its intended speed on slower and faster hardware alike. [See the performance measurements and their limits](DEVELOPMENT-STATUS.md#evidence-and-limits).
+
 ## Where help is needed
 
 **Contributors and playtesters are welcome.** A short, repeatable bug report with the stage, weapon, hardware and steps to reproduce can be as useful as a patch.
 
 | Priority | Work to take on |
 | --- | --- |
-| Campaign reliability | Finish level 3, test the remaining campaign in order, retry the laser against the final boss, try every weapon and check death, restart and level transitions. |
 | CPU, GPU and sound | Measure emulated time against wall time. Profile CPU scheduling, DSP cost, GPU waits and framebuffer transfers. Compare integrated and discrete GPUs. Preserve correct speed on faster computers. |
+| Campaign reliability | Finish level 3, test the remaining campaign in order, retry the laser against the final boss, try every weapon and check death, restart and level transitions. |
 | Original LAN | Verify two PCs before extending the transport to four. Verify joining, respawning, scoring, level changes, disconnects and desynchronization. |
 | Up to eight players | Explore a separate expanded LAN mode with additional spawn points, scoreboards and synchronized game state. Preserve the original four-player rules. |
 | Level editor | Extend the offline prototype into a creator for original multiplayer arenas and new campaign levels. Add geometry, collision, spawns, pickups, objectives and AI navigation. |
